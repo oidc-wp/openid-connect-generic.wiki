@@ -7,7 +7,9 @@ The plugin supports setting many of the core plugin settings via PHP constant de
 - Userinfo Endpoint URL: `OIDC_ENDPOINT_USERINFO_URL`
 - Token Validation Endpoint URL: `OIDC_ENDPOINT_TOKEN_URL`
 - End Session Endpoint URL: `OIDC_ENDPOINT_LOGOUT_URL`
+- JWKS Endpoint URL: `OIDC_ENDPOINT_JWKS_URL`
 - OpenID scope: `OIDC_CLIENT_SCOPE` (space separated)
+- ACR values: `OIDC_ACR_VALUES`
 - OpenID login type: `OIDC_LOGIN_TYPE` ('button' or 'auto')
 - Enforce privacy: `OIDC_ENFORCE_PRIVACY` (boolean)
 - Create user if they do not exist: `OIDC_CREATE_IF_DOES_NOT_EXIST` (boolean)
