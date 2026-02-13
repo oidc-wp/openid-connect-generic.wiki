@@ -16,3 +16,16 @@ The plugin supports setting many of the core plugin settings via PHP constant de
 - Link existing user: `OIDC_LINK_EXISTING_USERS` (boolean)
 - Redirect user back to origin page: `OIDC_REDIRECT_USER_BACK` (boolean)
 - Redirect on logout: `OIDC_REDIRECT_ON_LOGOUT` (boolean)
+
+An example for defining some of these values in PHP.
+
+```php
+define('OIDC_CLIENT_ID', 'my-client-id');
+define('OIDC_CLIENT_SECRET', 'my-secret');
+define('OIDC_ENDPOINT_LOGIN_URL', 'https://example.org/auth');
+define('OIDC_ENDPOINT_USERINFO_URL', 'https://example.org/userinfo');
+define('OIDC_ENDPOINT_TOKEN_URL', 'https://example.org/token');
+define('OIDC_ENDPOINT_LOGOUT_URL', 'https://example.org/logout');
+define('OIDC_ENDPOINT_JWKS_URL', 'https://example.org/jwks.json');
+define('OIDC_CLIENT_SCOPE', 'email profile openid');
+```
