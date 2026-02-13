@@ -21,7 +21,7 @@ new users are created in WordPress database.
 
 1. Upload to the `/wp-content/plugins/` directory
 1. Activate the plugin
-1. Visit Settings > OpenID Connect and configure to meet your needs
+1. Visit Settings > OpenID Connect Client and configure to meet your needs
 
 ### Composer
 
