@@ -1,12 +1,21 @@
 # Shortcodes
 
+## When to Use Shortcodes
+
+Use these shortcodes when:
+- The plugin's automatic login button doesn't appear (custom login pages, themes)
+- You want to place login buttons in custom locations (pages, widgets, headers)
+- You need custom styling that the default button doesn't support
+
+---
+
 ## Login Button - `[openid_connect_generic_login_button]`
 
 This will place a link on the page with some simple styling.
 
 ### Attributes
 
-Most parts of the login URL generated with the button/link are configurable as shodrtcode attributes, but it's uncommon to need to modify more than just the `redirect_to` attribute. Any attribute not provided in the shortcode will use the plugin settings.
+Most parts of the login URL generated with the button/link are configurable as shortcode attributes, but it's uncommon to need to modify more than just the `redirect_to` attribute. Any attribute not provided in the shortcode will use the plugin settings.
 
 * `button_text` - Change the text of the button.
 * `endpoint_login` - IDP login endpoint
@@ -27,7 +36,7 @@ For great styling flexibility, this shortcode will provide just the login URL.
 
 ### Attributes
 
-Most parts of the login URL are configurable as shodrtcode attributes, but it's uncommon to need to modify more than just the `redirect_to` attribute. Any attribute not provided in the shortcode will use the plugin settings.
+Most parts of the login URL are configurable as shortcode attributes, but it's uncommon to need to modify more than just the `redirect_to` attribute. Any attribute not provided in the shortcode will use the plugin settings.
 
 * `endpoint_login` - IDP login endpoint
 * `scope` - Authorization scopes
@@ -40,3 +49,11 @@ Most parts of the login URL are configurable as shodrtcode attributes, but it's 
 ```html
 <a href="[openid_connect_generic_auth_url redirect_to='/some-page-on-the-wordpress-site/']">Login</a>
 ```
+
+---
+
+## Related Documentation
+
+- [Login Button Text setting](admin/Settings-Reference#login-button-text) - Customize button text globally
+- [Login Type setting](admin/Settings-Reference#login-type) - Configure auto-login vs button mode
+- [Troubleshooting: Login Button Not Appearing](admin/Troubleshooting-Common-Issues#login-button-not-appearing)
