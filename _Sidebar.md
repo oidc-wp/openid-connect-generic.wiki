@@ -2,7 +2,7 @@
 
 ### 🔧 Configure the Plugin
 - [[Home]]
-- [[Settings-Reference]]
+- [[Settings Reference|Settings-Reference]]
 - [[Environment Variables & Constants|Configuration-Environment-Variables-Constants]]
 - [[Identity Provider Configuration|Identity-Provider-Configuration]]
 
