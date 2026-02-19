@@ -1050,7 +1050,7 @@ Plugin no longer uses cookies for state management. State is now stored in trans
 **For hook-specific questions:**
 - [Report Issue on GitHub](https://github.com/oidc-wp/openid-connect-generic/issues)
 - Check [[FAQ]] for common questions
-- See [[Code-Examples-By-Use-Case|Code Examples by Use Case]] for practical recipes
+- See [[Code Examples by Use Case|Code-Examples-By-Use-Case]] for practical recipes
 
 **Include in your issue:**
 - Which hook you're using

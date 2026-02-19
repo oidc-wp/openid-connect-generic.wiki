@@ -169,7 +169,7 @@ Some settings cannot be defined via constants and must be configured in the admi
 - Alternate Redirect URI
 - Redirect on Logout
 
-For complete documentation of all settings, see [[Settings-Reference|Settings Reference]].
+For complete documentation of all settings, see [[Settings Reference|Settings-Reference]].
 
 ---
 

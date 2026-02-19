@@ -63,7 +63,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 }, 10, 2);
 ```
 
-**See Also:** [[Azure-AD-Role-Mapping|Azure AD Role Mapping guide]] for detailed Azure-specific example.
+**See Also:** [[Azure AD Role Mapping guide|Azure-AD-Role-Mapping]] for detailed Azure-specific example.
 
 ---
 
@@ -178,7 +178,7 @@ add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $
 ## Getting Help
 
 **Need more examples?**
-- [[Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
+- [[Hooks & Filters Reference|Hooks-and-Filters-Reference]] - Complete hook documentation
 - [Report Issue on GitHub](https://github.com/oidc-wp/openid-connect-generic/issues)
 - Check [[FAQ]] for common questions
 

@@ -40,7 +40,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 ```
 
 **Security Implications:**
-- **Auto mode** removes traditional WordPress login access - ensure you have a backup admin account or see [[Troubleshooting-Common-Issues|Troubleshooting]] for bypass instructions
+- **Auto mode** removes traditional WordPress login access - ensure you have a backup admin account or see [[Troubleshooting|Troubleshooting-Common-Issues]] for bypass instructions
 - **Button mode** allows mixing OpenID Connect with traditional WordPress logins
 
 
@@ -884,6 +884,6 @@ Settings for debugging and troubleshooting.
 
 ## Environment Variables & Constants
 
-Many settings can be locked via PHP constants to prevent admin changes. See [[Configuration-Environment-Variables-Constants|Configuration Environment Variables & Constants]] for complete list.
+Many settings can be locked via PHP constants to prevent admin changes. See [[Configuration Environment Variables & Constants|Configuration-Environment-Variables-Constants]] for complete list.
 
 

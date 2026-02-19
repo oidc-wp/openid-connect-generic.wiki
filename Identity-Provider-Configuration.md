@@ -5,9 +5,9 @@ Guidance for connecting the OpenID Connect Generic plugin to various identity pr
 **For WordPress Administrators:** This guide helps you understand the plugin's configuration needs and points you to IDP-specific setup guides.
 
 **Related Documentation:**
-- [[Settings-Reference|Settings Reference]] - Complete plugin settings documentation
-- [[Home#quick-start|Quick Start]] - Get started in 5 minutes
-- [[Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
+- [[Settings Reference|Settings-Reference]] - Complete plugin settings documentation
+- [[Quick Start|Home#quick-start]] - Get started in 5 minutes
+- [[Troubleshooting Common Issues|Troubleshooting-Common-Issues]] - Fix configuration problems
 
 ---
 
@@ -167,7 +167,7 @@ The following guides provide IDP-specific configuration examples contributed by 
 
 Microsoft's cloud-based identity provider, part of Microsoft 365 and Azure.
 
-**[[Identity-Provider-Configuration:-Microsoft-Azure-Active-Directory(AD)|View Azure AD Configuration Guide →]]**
+**[[View Azure AD Configuration Guide →|Identity-Provider-Configuration:-Microsoft-Azure-Active-Directory(AD)]]**
 
 **Key notes:**
 - Supports both v1.0 and v2.0 endpoints (v2.0 recommended)
@@ -180,7 +180,7 @@ Microsoft's cloud-based identity provider, part of Microsoft 365 and Azure.
 
 Google's cloud identity provider for Workspace customers.
 
-**[[Identity-Provider-Configuration:-Google-Workspace-(G-Suite-Google-Apps)|View Google Workspace Configuration Guide →]]**
+**[[View Google Workspace Configuration Guide →|Identity-Provider-Configuration:-Google-Workspace-(G-Suite-Google-Apps)]]**
 
 **Key notes:**
 - Requires Google Cloud Console project
@@ -193,7 +193,7 @@ Google's cloud identity provider for Workspace customers.
 
 Open-source identity and access management solution.
 
-**[[Identity-Provider-Configuration:-Keycloak|View Keycloak Configuration Guide →]]**
+**[[View Keycloak Configuration Guide →|Identity-Provider-Configuration:-Keycloak]]**
 
 **Key notes:**
 - Self-hosted or cloud options
@@ -206,7 +206,7 @@ Open-source identity and access management solution.
 
 AWS's managed authentication service.
 
-**[[Identity-Provider-Configuration:-Amazon-Cognito|View Amazon Cognito Configuration Guide →]]**
+**[[View Amazon Cognito Configuration Guide →|Identity-Provider-Configuration:-Amazon-Cognito]]**
 
 **Key notes:**
 - AWS-native identity provider
@@ -219,7 +219,7 @@ AWS's managed authentication service.
 
 Oracle's cloud-based identity management platform.
 
-**[[Identity-Provider-Configuration:-Oracle-Identity-Cloud-Service-(IDCS)|View Oracle IDCS Configuration Guide →]]**
+**[[View Oracle IDCS Configuration Guide →|Identity-Provider-Configuration:-Oracle-Identity-Cloud-Service-(IDCS)]]**
 
 **Key notes:**
 - Enterprise identity management
@@ -280,7 +280,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 }, 10, 2);
 ```
 
-See [[Azure-AD-Role-Mapping|Azure AD Role Mapping guide]] for detailed example.
+See [[Azure AD Role Mapping guide|Azure-AD-Role-Mapping]] for detailed example.
 
 ---
 
@@ -309,7 +309,7 @@ if (wp_get_environment_type() === 'production') {
 }
 ```
 
-See [[Configuration-Environment-Variables-Constants|Environment Variables & Constants]] for details.
+See [[Environment Variables & Constants|Configuration-Environment-Variables-Constants]] for details.
 
 ---
 
@@ -359,8 +359,8 @@ Create test accounts in your IDP for:
 
 ## Related Documentation
 
-- **[[Settings-Reference|Settings Reference]]** - Complete plugin settings documentation
-- **[[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
-- **[[Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix configuration problems
-- **[[Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - Extend plugin behavior
-- **[[Home#quick-start|Quick Start]]** - 5-minute setup guide
+- **[[Settings Reference|Settings-Reference]]** - Complete plugin settings documentation
+- **[[Environment Variables & Constants|Configuration-Environment-Variables-Constants]]** - Lock settings via code
+- **[[Troubleshooting Common Issues|Troubleshooting-Common-Issues]]** - Fix configuration problems
+- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - Extend plugin behavior
+- **[[Quick Start|Home#quick-start]]** - 5-minute setup guide

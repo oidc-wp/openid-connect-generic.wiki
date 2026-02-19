@@ -53,7 +53,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 2. **Manually link accounts:**
    - Use a plugin hook to link accounts programmatically
-   - See [[Hooks-and-Filters-Reference|Hooks & Filters Reference]]
+   - See [[Hooks & Filters Reference|Hooks-and-Filters-Reference]]
 
 3. **Change user identity method:**
    - Try different Identity Key value
@@ -223,8 +223,8 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    ```
 
 3. **See code examples:**
-   - [[Hooks-and-Filters-Reference|Hooks & Filters Reference]]
-   - [[Code-Examples-By-Use-Case|Code Examples by Use Case]]
+   - [[Hooks & Filters Reference|Hooks-and-Filters-Reference]]
+   - [[Code Examples by Use Case|Code-Examples-By-Use-Case]]
 
 ---
 

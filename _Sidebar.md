@@ -4,11 +4,11 @@
 - [[Home]]
 - [[Settings-Reference]]
 - [[Environment Variables & Constants|Configuration-Environment-Variables-Constants]]
-- [[Identity-Provider-Configuration|Identity Provider Configuration]]
+- [[Identity Provider Configuration|Identity-Provider-Configuration]]
 
 ### 🎨 Customize & Extend
-- [[Hooks-and-Filters-Reference|Hooks & Filters Reference]]
-- [[Code-Examples-By-Use-Case|Code Examples by Use Case]]
+- [[Hooks & Filters Reference|Hooks-and-Filters-Reference]]
+- [[Code Examples by Use Case|Code-Examples-By-Use-Case]]
 - [[Shortcodes]]
 
 ---
@@ -16,8 +16,8 @@
 ## Documentation
 
 - **[[Home]]** - Overview & Quick Start
-- **[[Settings-Reference|Settings & Configuration]]** - Complete settings reference
-- **[[Identity-Provider-Configuration|Identity Providers]]** - IDP setup guidance
-- **[[Troubleshooting-Common-Issues|Troubleshooting]]** - Common issues & solutions
-- **[[Hooks-and-Filters-Reference|Hooks Reference]]** - All filters and actions
+- **[[Settings & Configuration|Settings-Reference]]** - Complete settings reference
+- **[[Identity Providers|Identity-Provider-Configuration]]** - IDP setup guidance
+- **[[Troubleshooting|Troubleshooting-Common-Issues]]** - Common issues & solutions
+- **[[Hooks Reference|Hooks-and-Filters-Reference]]** - All filters and actions
 - **[[FAQ]]** - Frequently asked questions
