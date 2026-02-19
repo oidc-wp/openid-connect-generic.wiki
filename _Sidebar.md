@@ -1,7 +1,7 @@
 ## I Want To...
 
 ### 🔧 Configure the Plugin
-- [[Home#quick-start|Quick Start]]
+- [[Home|Quick Start]]
 - [[Settings-Reference|Settings Reference]]
 - [[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]
 - [[Identity-Provider-Configuration|Identity Provider Configuration]]

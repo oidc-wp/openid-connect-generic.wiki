@@ -4,11 +4,6 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 **For WordPress Administrators:** This guide helps you diagnose and fix authentication issues, configuration problems, and integration challenges.
 
-**Related Documentation:**
-- [[Settings-Reference|Settings Reference]] - Understand all plugin settings
-- [[Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Configuration via code
-- [[FAQ]] - Frequently asked questions
-
 ---
 
 ## Table of Contents
@@ -476,12 +471,4 @@ Include:
 
 **[Report Issue on GitHub](https://github.com/oidc-wp/openid-connect-generic/issues)**
 
----
 
-## Related Documentation
-
-- **[[Settings-Reference|Settings Reference]]** - Understand all configuration options
-- **[[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
-- **[[Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP-specific setup
-- **[[FAQ]]** - Frequently asked questions
-- **[[Hooks-and-Filters-Reference|Hooks & Filters]]** - Extend plugin behavior

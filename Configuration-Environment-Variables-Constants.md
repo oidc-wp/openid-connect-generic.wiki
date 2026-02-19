@@ -4,11 +4,6 @@ The plugin supports setting many core plugin settings via PHP constants defined 
 
 **For WordPress Administrators:** This method is recommended for production environments to lock down security-sensitive settings and prevent admin changes.
 
-**Related Documentation:**
-- [[Settings-Reference|Settings Reference]] - Complete documentation for all settings
-- [[Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
-- [[Home#quick-start|Quick Start]] - 5-minute setup guide
-
 ---
 
 ## Why Use Constants?
@@ -194,10 +189,4 @@ For complete documentation of all settings, see [[Settings-Reference|Settings Re
 - Configure via admin UI
 - Re-enable constant when testing is complete
 
----
 
-## Related Documentation
-
-- **[[Settings-Reference|Settings Reference]]** - Complete documentation for all 31 settings
-- **[[Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix configuration problems
-- **[[Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP setup guidance
