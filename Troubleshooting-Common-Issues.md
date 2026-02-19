@@ -5,8 +5,8 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 **For WordPress Administrators:** This guide helps you diagnose and fix authentication issues, configuration problems, and integration challenges.
 
 **Related Documentation:**
-- [[admin/Settings-Reference|Settings Reference]] - Understand all plugin settings
-- [[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Configuration via code
+- [[Settings-Reference|Settings Reference]] - Understand all plugin settings
+- [[Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Configuration via code
 - [[FAQ]] - Frequently asked questions
 
 ---
@@ -58,7 +58,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 2. **Manually link accounts:**
    - Use a plugin hook to link accounts programmatically
-   - See [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]
+   - See [[Hooks-and-Filters-Reference|Hooks & Filters Reference]]
 
 3. **Change user identity method:**
    - Try different Identity Key value
@@ -228,8 +228,8 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    ```
 
 3. **See code examples:**
-   - [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]
-   - [[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]]
+   - [[Hooks-and-Filters-Reference|Hooks & Filters Reference]]
+   - [[Code-Examples-By-Use-Case|Code Examples by Use Case]]
 
 ---
 
@@ -437,7 +437,7 @@ If Auto-Login (SSO) is enabled and you need to access WordPress admin:
 
 **Method 1: Direct admin URL with parameter:**
 ```
-https://yoursite.com/wp-admin/?oidc_auto_login=0
+https://yoursite.com/wp-?oidc_auto_login=0
 ```
 
 **Method 2: Define bypass constant:**
@@ -480,8 +480,8 @@ Include:
 
 ## Related Documentation
 
-- **[[admin/Settings-Reference|Settings Reference]]** - Understand all configuration options
-- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
-- **[[admin/Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP-specific setup
+- **[[Settings-Reference|Settings Reference]]** - Understand all configuration options
+- **[[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
+- **[[Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP-specific setup
 - **[[FAQ]]** - Frequently asked questions
-- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters]]** - Extend plugin behavior
+- **[[Hooks-and-Filters-Reference|Hooks & Filters]]** - Extend plugin behavior

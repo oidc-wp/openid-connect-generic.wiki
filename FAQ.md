@@ -4,22 +4,22 @@ Quick answers to common questions about the OpenID Connect Generic plugin.
 
 **Related Documentation:**
 - [[Home#quick-start|Quick Start]] - Get started in 5 minutes
-- [[admin/Settings-Reference|Settings Reference]] - Complete settings documentation
-- [[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
-- [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Extend plugin behavior
+- [[Settings-Reference|Settings Reference]] - Complete settings documentation
+- [[Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
+- [[Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Extend plugin behavior
 
 ---
 
 ## What is the client's Redirect URI?
 
 Most OAuth2 servers should require a whitelist of redirect URIs for security purposes. The Redirect URI provided
-by this client is like so:  `https://example.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
+by this client is like so:  `https://example.com/wp-admin-ajax.php?action=openid-connect-authorize`
 
 Replace `example.com` with your domain name and path to WordPress.
 
 **See Also:**
-- [[admin/Identity-Provider-Configuration|Identity Provider Configuration]] - IDP setup guidance
-- [[admin/Settings-Reference#alternate-redirect-uri|Alternate Redirect URI setting]]
+- [[Identity-Provider-Configuration|Identity Provider Configuration]] - IDP setup guidance
+- [[Settings-Reference#alternate-redirect-uri|Alternate Redirect URI setting]]
 
 ---
 
@@ -37,8 +37,8 @@ On the settings page for this plugin (Dashboard > Settings > OpenID Connect Gene
 **Important:** After enabling this setting, you must flush WordPress rewrite rules by visiting Settings > Permalinks and clicking Save.
 
 **See Also:**
-- [[admin/Settings-Reference#alternate-redirect-uri|Alternate Redirect URI setting documentation]]
-- [[admin/Troubleshooting-Common-Issues#redirect-issues|Redirect issues troubleshooting]]
+- [[Settings-Reference#alternate-redirect-uri|Alternate Redirect URI setting documentation]]
+- [[Troubleshooting-Common-Issues#redirect-issues|Redirect issues troubleshooting]]
 
 ---
 
@@ -68,8 +68,8 @@ define('OIDC_ENDPOINT_LOGIN_URL', 'https://idp.example.com/oauth2/authorize');
 ```
 
 **See Also:**
-- [[admin/Settings-Reference|Settings Reference]] - Complete documentation for all 31 settings
-- [[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Lock settings via code
+- [[Settings-Reference|Settings Reference]] - Complete documentation for all 31 settings
+- [[Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Lock settings via code
 - [[Home#quick-start|Quick Start]] - 5-minute setup guide
 
 ---
@@ -91,7 +91,7 @@ This JSON document contains all the endpoints you need:
 - `issuer` → Issuer (if needed)
 
 **See Also:**
-- [[admin/Identity-Provider-Configuration|Identity Provider Configuration]] - Finding IDP information
+- [[Identity-Provider-Configuration|Identity Provider Configuration]] - Finding IDP information
 - [[Identity-Provider-Configuration:-Microsoft-Azure-Active-Directory(AD)|Azure AD guide]]
 - [[Identity-Provider-Configuration:-Google-Workspace-(G-Suite-Google-Apps)|Google Workspace guide]]
 - [[Identity-Provider-Configuration:-Keycloak|Keycloak guide]]
@@ -113,8 +113,8 @@ add_filter('openid-connect-generic-login-button-text', function($text) {
 ```
 
 **See Also:**
-- [[admin/Settings-Reference#login-button-text|Login Button Text setting]]
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-login-button-text|Login button text filter]]
+- [[Settings-Reference#login-button-text|Login Button Text setting]]
+- [[Hooks-and-Filters-Reference#openid-connect-generic-login-button-text|Login button text filter]]
 
 ---
 
@@ -139,9 +139,9 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
 ```
 
 **See Also:**
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-login-test|User login test filter]]
-- [[developer/Code-Examples-By-Use-Case#block-users-from-specific-domains|Block users from specific domains example]]
-- [[developer/Code-Examples-By-Use-Case#security--access-control|More access control examples]]
+- [[Hooks-and-Filters-Reference#openid-connect-generic-user-login-test|User login test filter]]
+- [[Code-Examples-By-Use-Case#block-users-from-specific-domains|Block users from specific domains example]]
+- [[Code-Examples-By-Use-Case#security--access-control|More access control examples]]
 
 ---
 
@@ -162,9 +162,9 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 ```
 
 **See Also:**
-- [[developer/Code-Examples-By-Use-Case#role-mapping-from-idp-groups|Role mapping example]]
+- [[Code-Examples-By-Use-Case#role-mapping-from-idp-groups|Role mapping example]]
 - [[Azure-AD-Role-Mapping|Azure AD role mapping guide]]
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-update-user-using-current-claim|Update user claim hook]]
+- [[Hooks-and-Filters-Reference#openid-connect-generic-update-user-using-current-claim|Update user claim hook]]
 
 ---
 
@@ -175,26 +175,26 @@ Common causes and solutions:
 ### 1. Token Validation Failed
 - **Issue:** Invalid issuer or JWT signature verification failed
 - **Solution:** Configure JWKS URI and verify Issuer setting
-- **See:** [[admin/Troubleshooting-Common-Issues#token-validation-errors|Token validation errors]]
+- **See:** [[Troubleshooting-Common-Issues#token-validation-errors|Token validation errors]]
 
 ### 2. State Not Found or Expired
 - **Issue:** OAuth state timeout or cache issue
 - **Solution:** Increase State Time Limit or check object caching
-- **See:** [[admin/Troubleshooting-Common-Issues#state-not-found-or-state-expired|State not found troubleshooting]]
+- **See:** [[Troubleshooting-Common-Issues#state-not-found-or-state-expired|State not found troubleshooting]]
 
 ### 3. SSL Certificate Problems
 - **Issue:** Cannot verify IDP's SSL certificate
 - **Solution:** Fix SSL certificates (production) or enable "Disable SSL Verify" (dev only)
-- **See:** [[admin/Troubleshooting-Common-Issues#ssl-certificate-problems|SSL certificate problems]]
+- **See:** [[Troubleshooting-Common-Issues#ssl-certificate-problems|SSL certificate problems]]
 
 ### 4. User Creation Failed
 - **Issue:** Email already exists or creation disabled
 - **Solution:** Enable "Link Existing Users" or "Create user if does not exist"
-- **See:** [[admin/Troubleshooting-Common-Issues#user-creation-issues|User creation issues]]
+- **See:** [[Troubleshooting-Common-Issues#user-creation-issues|User creation issues]]
 
 **See Also:**
-- [[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Complete troubleshooting guide
-- [[admin/Troubleshooting-Common-Issues#logging-and-debugging|Logging and Debugging]]
+- [[Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Complete troubleshooting guide
+- [[Troubleshooting-Common-Issues#logging-and-debugging|Logging and Debugging]]
 
 ---
 
@@ -220,8 +220,8 @@ Common causes and solutions:
    ```
 
 **See Also:**
-- [[admin/Settings-Reference#enable-logging|Enable Logging setting]]
-- [[admin/Troubleshooting-Common-Issues#logging-and-debugging|Logging and Debugging guide]]
+- [[Settings-Reference#enable-logging|Enable Logging setting]]
+- [[Troubleshooting-Common-Issues#logging-and-debugging|Logging and Debugging guide]]
 
 ---
 
@@ -234,7 +234,7 @@ The plugin supports one IDP at a time. For multiple IDPs:
 3. **Custom solution:** Build custom authentication using WordPress hooks
 
 **See Also:**
-- [[admin/Identity-Provider-Configuration#multiple-idps|Identity Provider Configuration]]
+- [[Identity-Provider-Configuration#multiple-idps|Identity Provider Configuration]]
 
 ---
 
@@ -259,8 +259,8 @@ The plugin supports one IDP at a time. For multiple IDPs:
    - Use .env files (with .gitignore)
 
 **See Also:**
-- [[admin/Configuration-Environment-Variables-Constants|Configuration: Environment Variables & Constants]]
-- [[admin/Settings-Reference#client-secret-key|Client Secret setting]]
+- [[Configuration-Environment-Variables-Constants|Configuration: Environment Variables & Constants]]
+- [[Settings-Reference#client-secret-key|Client Secret setting]]
 
 ---
 
@@ -276,8 +276,8 @@ The plugin provides 22 hooks for customization:
 - `openid-connect-generic-redirect-user-back` - Custom post-login redirects
 
 **See Also:**
-- [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete documentation
-- [[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]] - Practical code recipes
+- [[Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete documentation
+- [[Code-Examples-By-Use-Case|Code Examples by Use Case]] - Practical code recipes
 
 ---
 
@@ -285,14 +285,14 @@ The plugin provides 22 hooks for customization:
 
 ### For WordPress Administrators
 - **[[Home#quick-start|Quick Start]]** - Get started in 5 minutes
-- **[[admin/Settings-Reference|Settings Reference]]** - All 31 settings documented
-- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
-- **[[admin/Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP setup guidance
-- **[[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix problems
+- **[[Settings-Reference|Settings Reference]]** - All 31 settings documented
+- **[[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
+- **[[Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP setup guidance
+- **[[Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix problems
 
 ### For Site Developers
-- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - All 22 hooks with examples
-- **[[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
+- **[[Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - All 22 hooks with examples
+- **[[Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
 - **[[Shortcodes]]** - Display user info and login buttons
 
 ### Identity Provider Guides

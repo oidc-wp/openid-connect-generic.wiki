@@ -5,8 +5,8 @@ Practical, copy-paste-ready code snippets for common OpenID Connect customizatio
 **For Site Developers:** These examples show OIDC-specific customizations using the plugin's hooks and filters.
 
 **Related Documentation:**
-- [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
-- [[admin/Settings-Reference|Settings Reference]] - Plugin settings
+- [[Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
+- [[Settings-Reference|Settings Reference]] - Plugin settings
 - [[FAQ]] - Frequently asked questions
 
 ---
@@ -183,7 +183,7 @@ add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $
 ## Getting Help
 
 **Need more examples?**
-- [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
+- [[Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
 - [Report Issue on GitHub](https://github.com/oidc-wp/openid-connect-generic/issues)
 - Check [[FAQ]] for common questions
 
@@ -191,6 +191,6 @@ add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $
 
 ## Related Documentation
 
-- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - Complete hook documentation
-- **[[admin/Settings-Reference|Settings Reference]]** - Plugin settings
-- **[[admin/Troubleshooting-Common-Issues|Troubleshooting]]** - Fix common problems
+- **[[Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - Complete hook documentation
+- **[[Settings-Reference|Settings Reference]]** - Plugin settings
+- **[[Troubleshooting-Common-Issues|Troubleshooting]]** - Fix common problems

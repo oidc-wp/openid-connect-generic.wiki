@@ -1,7 +1,7 @@
 **IDP Reference Resources**
 
-* [Keycloak Server Administration Guide - Creating an OpenID Connect Client](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-clients_server_administration_guide)
-* [Keycloak Server Administration OpenID Connect Clients Guide](https://www.keycloak.org/docs/latest/server_admin/#_oidc_clients)
+* [Keycloak Server Administration Guide - Creating an OpenID Connect Client](https://www.keycloak.org/docs/latest/server_#assembly-managing-clients_server_administration_guide)
+* [Keycloak Server Administration OpenID Connect Clients Guide](https://www.keycloak.org/docs/latest/server_#_oidc_clients)
 * [Keycloak Securing Apps - Other OpenID Connect Libraries](https://www.keycloak.org/docs/latest/securing_apps/index.html#other-openid-connect-libraries)
 * [Apache APISIX Keycloak OpenID Connect Client Creation](https://apisix.apache.org/blog/2021/12/10/integrate-keycloak-auth-in-apisix/)
 

@@ -50,10 +50,10 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 
 ### Next Steps
 
-- **[[admin/Settings-Reference|Configure all settings]]** - Explore 31+ configuration options
-- **[[admin/Configuration-Environment-Variables-Constants|Set up environment variables]]** - Use constants for production
-- **[[developer/Hooks-and-Filters-Reference|Customize with hooks]]** - Extend authentication behavior
-- **[[admin/Troubleshooting-Common-Issues|Troubleshoot issues]]** - Common problems & solutions
+- **[[Settings-Reference|Configure all settings]]** - Explore 31+ configuration options
+- **[[Configuration-Environment-Variables-Constants|Set up environment variables]]** - Use constants for production
+- **[[Hooks-and-Filters-Reference|Customize with hooks]]** - Extend authentication behavior
+- **[[Troubleshooting-Common-Issues|Troubleshoot issues]]** - Common problems & solutions
 
 ---
 
@@ -64,10 +64,10 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 You're a WordPress administrator setting up authentication.
 
 **Start here:**
-- **[[admin/Settings-Reference|Settings Reference]]** - Understand all 31 plugin settings
-- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock down settings for production
-- **[[admin/Identity-Provider-Configuration|Identity Provider Configuration]]** - General IDP setup guidance
-- **[[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix authentication problems
+- **[[Settings-Reference|Settings Reference]]** - Understand all 31 plugin settings
+- **[[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock down settings for production
+- **[[Identity-Provider-Configuration|Identity Provider Configuration]]** - General IDP setup guidance
+- **[[Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix authentication problems
 
 **Popular IDP guides:**
 - [[Identity-Provider-Configuration:-Microsoft-Azure-Active-Directory(AD)|Azure AD]]
@@ -81,8 +81,8 @@ You're a WordPress administrator setting up authentication.
 You're a developer extending the plugin for custom requirements.
 
 **Start here:**
-- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - All 22 hooks with working examples
-- **[[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
+- **[[Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - All 22 hooks with working examples
+- **[[Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
 
 **Common customizations:**
 - Control who can log in (domain restrictions, role-based access)

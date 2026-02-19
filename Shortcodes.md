@@ -54,6 +54,6 @@ Most parts of the login URL are configurable as shortcode attributes, but it's u
 
 ## Related Documentation
 
-- [[admin/Settings-Reference#login-button-text|Login Button Text setting]] - Customize button text globally
-- [[admin/Settings-Reference#login-type|Login Type setting]] - Configure auto-login vs button mode
-- [[admin/Troubleshooting-Common-Issues#login-button-not-appearing|Troubleshooting: Login Button Not Appearing]]
+- [[Settings-Reference#login-button-text|Login Button Text setting]] - Customize button text globally
+- [[Settings-Reference#login-type|Login Type setting]] - Configure auto-login vs button mode
+- [[Troubleshooting-Common-Issues#login-button-not-appearing|Troubleshooting: Login Button Not Appearing]]

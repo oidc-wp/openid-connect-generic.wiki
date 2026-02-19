@@ -5,9 +5,9 @@ Guidance for connecting the OpenID Connect Generic plugin to various identity pr
 **For WordPress Administrators:** This guide helps you understand the plugin's configuration needs and points you to IDP-specific setup guides.
 
 **Related Documentation:**
-- [[admin/Settings-Reference|Settings Reference]] - Complete plugin settings documentation
+- [[Settings-Reference|Settings Reference]] - Complete plugin settings documentation
 - [[Home#quick-start|Quick Start]] - Get started in 5 minutes
-- [[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
+- [[Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
 
 ---
 
@@ -49,7 +49,7 @@ Every identity provider has a different admin interface, but the general process
 
 3. **Configure redirect URI**
    - Get from: WordPress Admin > Settings > OpenID Connect Client (shown at top of page)
-   - Usually: `https://yoursite.com/wp-admin/admin-ajax.php?action=openid-connect-authorize`
+   - Usually: `https://yoursite.com/wp-admin-ajax.php?action=openid-connect-authorize`
    - Or with Alternate Redirect URI: `https://yoursite.com/openid-connect-authorize`
 
 4. **Get credentials and endpoints**
@@ -309,7 +309,7 @@ if (wp_get_environment_type() === 'production') {
 }
 ```
 
-See [[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]] for details.
+See [[Configuration-Environment-Variables-Constants|Environment Variables & Constants]] for details.
 
 ---
 
@@ -359,8 +359,8 @@ Create test accounts in your IDP for:
 
 ## Related Documentation
 
-- **[[admin/Settings-Reference|Settings Reference]]** - Complete plugin settings documentation
-- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
-- **[[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix configuration problems
-- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - Extend plugin behavior
+- **[[Settings-Reference|Settings Reference]]** - Complete plugin settings documentation
+- **[[Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
+- **[[Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix configuration problems
+- **[[Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - Extend plugin behavior
 - **[[Home#quick-start|Quick Start]]** - 5-minute setup guide

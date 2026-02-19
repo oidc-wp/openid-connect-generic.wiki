@@ -5,8 +5,8 @@ Complete reference for all hooks (filters and actions) provided by the OpenID Co
 **For Site Developers:** This guide shows you how to extend and customize the plugin's authentication behavior using WordPress hooks.
 
 **Related Documentation:**
-- [[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]] - Copy-paste code recipes organized by scenario
-- [[admin/Settings-Reference|Settings Reference]] - Understand plugin settings
+- [[Code-Examples-By-Use-Case|Code Examples by Use Case]] - Copy-paste code recipes organized by scenario
+- [[Settings-Reference|Settings Reference]] - Understand plugin settings
 - [[FAQ]] - Frequently asked questions
 
 ---
@@ -35,38 +35,38 @@ Learn more: [WordPress Plugin API](https://developer.wordpress.org/plugins/hooks
 ## Table of Contents
 
 ### User Management Hooks
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-login-test|openid-connect-generic-user-login-test]] - Control who can log in
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-creation-test|openid-connect-generic-user-creation-test]] - Control who can create accounts
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-create|openid-connect-generic-user-create]] - React to new user creation
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-update|openid-connect-generic-user-update]] - React to user login
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-update-user-using-current-claim|openid-connect-generic-update-user-using-current-claim]] - Update user on login
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-alter-user-data|openid-connect-generic-alter-user-data]] - Modify new user data
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-logged-in|openid-connect-generic-user-logged-in]] - Final login event
+- [[Hooks-and-Filters-Reference#openid-connect-generic-user-login-test|openid-connect-generic-user-login-test]] - Control who can log in
+- [[Hooks-and-Filters-Reference#openid-connect-generic-user-creation-test|openid-connect-generic-user-creation-test]] - Control who can create accounts
+- [[Hooks-and-Filters-Reference#openid-connect-generic-user-create|openid-connect-generic-user-create]] - React to new user creation
+- [[Hooks-and-Filters-Reference#openid-connect-generic-user-update|openid-connect-generic-user-update]] - React to user login
+- [[Hooks-and-Filters-Reference#openid-connect-generic-update-user-using-current-claim|openid-connect-generic-update-user-using-current-claim]] - Update user on login
+- [[Hooks-and-Filters-Reference#openid-connect-generic-alter-user-data|openid-connect-generic-alter-user-data]] - Modify new user data
+- [[Hooks-and-Filters-Reference#openid-connect-generic-user-logged-in|openid-connect-generic-user-logged-in]] - Final login event
 
 ### Security & Authentication Hooks
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-remember-me|openid-connect-generic-remember-me]] - Control session duration
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-state-not-found|openid-connect-generic-state-not-found]] - Handle missing state (potential attack)
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-state-expired|openid-connect-generic-state-expired]] - Handle expired state
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-new-state-value|openid-connect-generic-new-state-value]] - Modify OAuth state data
+- [[Hooks-and-Filters-Reference#openid-connect-generic-remember-me|openid-connect-generic-remember-me]] - Control session duration
+- [[Hooks-and-Filters-Reference#openid-connect-generic-state-not-found|openid-connect-generic-state-not-found]] - Handle missing state (potential attack)
+- [[Hooks-and-Filters-Reference#openid-connect-generic-state-expired|openid-connect-generic-state-expired]] - Handle expired state
+- [[Hooks-and-Filters-Reference#openid-connect-generic-new-state-value|openid-connect-generic-new-state-value]] - Modify OAuth state data
 
 ### Token & Request Hooks
-- [[developer/Hooks-and-Filters-Reference#openid-connect-modify-token-response-before-validation|openid-connect-modify-token-response-before-validation]] - Modify token response
-- [[developer/Hooks-and-Filters-Reference#openid-connect-modify-id-token-claim-before-validation|openid-connect-modify-id-token-claim-before-validation]] - Modify ID token claims
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-alter-request|openid-connect-generic-alter-request]] - Modify IDP requests
+- [[Hooks-and-Filters-Reference#openid-connect-modify-token-response-before-validation|openid-connect-modify-token-response-before-validation]] - Modify token response
+- [[Hooks-and-Filters-Reference#openid-connect-modify-id-token-claim-before-validation|openid-connect-modify-id-token-claim-before-validation]] - Modify ID token claims
+- [[Hooks-and-Filters-Reference#openid-connect-generic-alter-request|openid-connect-generic-alter-request]] - Modify IDP requests
 
 ### Customization Hooks
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-login-button-text|openid-connect-generic-login-button-text]] - Customize button text
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-auth-url|openid-connect-generic-auth-url]] - Modify authentication URL
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-client-redirect-to|openid-connect-generic-client-redirect-to]] - Modify redirect URL
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-redirect-user-back|openid-connect-generic-redirect-user-back]] - Handle post-login redirect
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-settings-fields|openid-connect-generic-settings-fields]] - Add custom settings
+- [[Hooks-and-Filters-Reference#openid-connect-generic-login-button-text|openid-connect-generic-login-button-text]] - Customize button text
+- [[Hooks-and-Filters-Reference#openid-connect-generic-auth-url|openid-connect-generic-auth-url]] - Modify authentication URL
+- [[Hooks-and-Filters-Reference#openid-connect-generic-client-redirect-to|openid-connect-generic-client-redirect-to]] - Modify redirect URL
+- [[Hooks-and-Filters-Reference#openid-connect-generic-redirect-user-back|openid-connect-generic-redirect-user-back]] - Handle post-login redirect
+- [[Hooks-and-Filters-Reference#openid-connect-generic-settings-fields|openid-connect-generic-settings-fields]] - Add custom settings
 
 ### Utility Hooks
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-cron-daily|openid-connect-generic-cron-daily]] - Daily maintenance tasks
+- [[Hooks-and-Filters-Reference#openid-connect-generic-cron-daily|openid-connect-generic-cron-daily]] - Daily maintenance tasks
 
 ### Deprecated Hooks
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-alter-user-claim|openid-connect-generic-alter-user-claim]] - Use alter-user-data instead
-- [[developer/Hooks-and-Filters-Reference#openid-connect-generic-cookie-redirect-url|openid-connect-generic-cookie-redirect-url]] - Removed in 3.8.3
+- [[Hooks-and-Filters-Reference#openid-connect-generic-alter-user-claim|openid-connect-generic-alter-user-claim]] - Use alter-user-data instead
+- [[Hooks-and-Filters-Reference#openid-connect-generic-cookie-redirect-url|openid-connect-generic-cookie-redirect-url]] - Removed in 3.8.3
 
 ---
 
@@ -121,7 +121,7 @@ add_filter('openid-connect-generic-user-login-test', function($result, $user_cla
 }, 10, 2);
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-creation-test|openid-connect-generic-user-creation-test]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-user-creation-test|openid-connect-generic-user-creation-test]]
 
 **Notes:**
 - Returning `false` blocks login with a generic error message
@@ -178,7 +178,7 @@ add_filter('openid-connect-generic-user-creation-test', function($result, $user_
 }, 10, 2);
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-login-test|openid-connect-generic-user-login-test]], [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-create|openid-connect-generic-user-create]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-user-login-test|openid-connect-generic-user-login-test]], [[Hooks-and-Filters-Reference#openid-connect-generic-user-create|openid-connect-generic-user-create]]
 
 **Notes:**
 - This only runs when "Create user if does not exist" setting is enabled
@@ -241,7 +241,7 @@ add_action('openid-connect-generic-user-create', function($user, $user_claim) {
 }, 10, 2);
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-creation-test|openid-connect-generic-user-creation-test]], [[developer/Hooks-and-Filters-Reference#openid-connect-generic-alter-user-data|openid-connect-generic-alter-user-data]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-user-creation-test|openid-connect-generic-user-creation-test]], [[Hooks-and-Filters-Reference#openid-connect-generic-alter-user-data|openid-connect-generic-alter-user-data]]
 
 **Notes:**
 - Runs immediately after user is created in WordPress database
@@ -280,7 +280,7 @@ add_action('openid-connect-generic-user-update', function($uid) {
 ```
 
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-update-user-using-current-claim|openid-connect-generic-update-user-using-current-claim]], [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-logged-in|openid-connect-generic-user-logged-in]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-update-user-using-current-claim|openid-connect-generic-update-user-using-current-claim]], [[Hooks-and-Filters-Reference#openid-connect-generic-user-logged-in|openid-connect-generic-user-logged-in]]
 
 **Notes:**
 - Runs for existing users only (not new users)
@@ -349,7 +349,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 }, 10, 2);
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-update|openid-connect-generic-user-update]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-user-update|openid-connect-generic-user-update]]
 
 **Notes:**
 - Runs on every login for existing users
@@ -401,7 +401,7 @@ add_filter('openid-connect-generic-alter-user-data', function($user_data, $user_
 }, 10, 2);
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-user-create|openid-connect-generic-user-create]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-user-create|openid-connect-generic-user-create]]
 
 **Notes:**
 - Only affects new user creation, not existing user updates
@@ -440,7 +440,7 @@ add_action('openid-connect-generic-user-logged-in', function($user) {
 ```
 
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-redirect-user-back|openid-connect-generic-redirect-user-back]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-redirect-user-back|openid-connect-generic-redirect-user-back]]
 
 **Notes:**
 - This is the last hook that fires during login
@@ -525,7 +525,7 @@ add_action('openid-connect-generic-state-not-found', function($state) {
 });
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-state-expired|openid-connect-generic-state-expired]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-state-expired|openid-connect-generic-state-expired]]
 
 **Notes:**
 - State not found could indicate:
@@ -560,7 +560,7 @@ add_action('openid-connect-generic-state-expired', function($state) {
 });
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-state-not-found|openid-connect-generic-state-not-found]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-state-not-found|openid-connect-generic-state-not-found]]
 
 **Notes:**
 - Default state timeout is 180 seconds (3 minutes)
@@ -680,7 +680,7 @@ add_filter('openid-connect-modify-token-response-before-validation', function($t
 });
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-modify-id-token-claim-before-validation|openid-connect-modify-id-token-claim-before-validation]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-modify-id-token-claim-before-validation|openid-connect-modify-id-token-claim-before-validation]]
 
 **Security Warning:**
 - Be very careful modifying tokens
@@ -744,7 +744,7 @@ add_filter('openid-connect-modify-id-token-claim-before-validation', function($i
 });
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-modify-token-response-before-validation|openid-connect-modify-token-response-before-validation]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-modify-token-response-before-validation|openid-connect-modify-token-response-before-validation]]
 
 **Security Warning:**
 - Modifications happen before signature validation
@@ -911,7 +911,7 @@ add_filter('openid-connect-generic-client-redirect-to', function($redirect_url) 
 });
 ```
 
-**Related Hooks:** [[developer/Hooks-and-Filters-Reference#openid-connect-generic-redirect-user-back|openid-connect-generic-redirect-user-back]]
+**Related Hooks:** [[Hooks-and-Filters-Reference#openid-connect-generic-redirect-user-back|openid-connect-generic-redirect-user-back]]
 
 ---
 
@@ -1047,7 +1047,7 @@ add_action('openid-connect-generic-cron-daily', function() {
 ### `openid-connect-generic-alter-user-claim`
 
 **Status:** Deprecated
-**Replacement:** Use [[developer/Hooks-and-Filters-Reference#openid-connect-generic-alter-user-data|openid-connect-generic-alter-user-data]] instead
+**Replacement:** Use [[Hooks-and-Filters-Reference#openid-connect-generic-alter-user-data|openid-connect-generic-alter-user-data]] instead
 
 **Why Deprecated:**
 Limited usefulness due to plugin architecture changes. You can only modify `first_name` and `last_name` with this hook, but `alter-user-data` provides access to all user fields.
@@ -1057,7 +1057,7 @@ Limited usefulness due to plugin architecture changes. You can only modify `firs
 ### `openid-connect-generic-cookie-redirect-url`
 
 **Status:** Removed in version 3.8.3
-**Replacement:** Use [[developer/Hooks-and-Filters-Reference#openid-connect-generic-client-redirect-to|openid-connect-generic-client-redirect-to]]
+**Replacement:** Use [[Hooks-and-Filters-Reference#openid-connect-generic-client-redirect-to|openid-connect-generic-client-redirect-to]]
 
 **Why Removed:**
 Plugin no longer uses cookies for state management. State is now stored in transients for better security and compatibility.
@@ -1067,7 +1067,7 @@ Plugin no longer uses cookies for state management. State is now stored in trans
 **For hook-specific questions:**
 - [Report Issue on GitHub](https://github.com/oidc-wp/openid-connect-generic/issues)
 - Check [[FAQ]] for common questions
-- See [[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]] for practical recipes
+- See [[Code-Examples-By-Use-Case|Code Examples by Use Case]] for practical recipes
 
 **Include in your issue:**
 - Which hook you're using
@@ -1080,7 +1080,7 @@ Plugin no longer uses cookies for state management. State is now stored in trans
 
 ## Related Documentation
 
-- **[[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
-- **[[admin/Settings-Reference|Settings Reference]]** - Plugin settings documentation
-- **[[admin/Troubleshooting-Common-Issues|Troubleshooting]]** - Fix common problems
+- **[[Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
+- **[[Settings-Reference|Settings Reference]]** - Plugin settings documentation
+- **[[Troubleshooting-Common-Issues|Troubleshooting]]** - Fix common problems
 - **[[Home#quick-start|Quick Start]]** - Get started in 5 minutes
