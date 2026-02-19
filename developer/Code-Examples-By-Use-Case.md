@@ -5,9 +5,9 @@ Practical, copy-paste-ready code snippets for common OpenID Connect customizatio
 **For Site Developers:** These examples show OIDC-specific customizations using the plugin's hooks and filters.
 
 **Related Documentation:**
-- [Hooks & Filters Reference](Hooks-and-Filters-Reference) - Complete hook documentation
-- [Settings Reference](../admin/Settings-Reference) - Plugin settings
-- [FAQ](../FAQ) - Frequently asked questions
+- [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
+- [[admin/Settings-Reference|Settings Reference]] - Plugin settings
+- [[FAQ]] - Frequently asked questions
 
 ---
 
@@ -68,7 +68,7 @@ add_action('openid-connect-generic-update-user-using-current-claim', function($u
 }, 10, 2);
 ```
 
-**See Also:** [Azure AD Role Mapping guide](../Azure-AD-Role-Mapping) for detailed Azure-specific example.
+**See Also:** [[Azure-AD-Role-Mapping|Azure AD Role Mapping guide]] for detailed Azure-specific example.
 
 ---
 
@@ -183,14 +183,14 @@ add_filter('openid-connect-generic-remember-me', function($remember_me, $user, $
 ## Getting Help
 
 **Need more examples?**
-- [Hooks & Filters Reference](Hooks-and-Filters-Reference) - Complete hook documentation
+- [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]] - Complete hook documentation
 - [Report Issue on GitHub](https://github.com/oidc-wp/openid-connect-generic/issues)
-- Check [FAQ](../FAQ) for common questions
+- Check [[FAQ]] for common questions
 
 ---
 
 ## Related Documentation
 
-- **[Hooks & Filters Reference](Hooks-and-Filters-Reference)** - Complete hook documentation
-- **[Settings Reference](../admin/Settings-Reference)** - Plugin settings
-- **[Troubleshooting](../admin/Troubleshooting-Common-Issues)** - Fix common problems
+- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - Complete hook documentation
+- **[[admin/Settings-Reference|Settings Reference]]** - Plugin settings
+- **[[admin/Troubleshooting-Common-Issues|Troubleshooting]]** - Fix common problems

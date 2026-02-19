@@ -5,9 +5,9 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 **For WordPress Administrators:** This guide helps you diagnose and fix authentication issues, configuration problems, and integration challenges.
 
 **Related Documentation:**
-- [Settings Reference](Settings-Reference) - Understand all plugin settings
-- [Environment Variables & Constants](Configuration-Environment-Variables-Constants) - Configuration via code
-- [FAQ](../FAQ) - Frequently asked questions
+- [[admin/Settings-Reference|Settings Reference]] - Understand all plugin settings
+- [[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Configuration via code
+- [[FAQ]] - Frequently asked questions
 
 ---
 
@@ -58,7 +58,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 2. **Manually link accounts:**
    - Use a plugin hook to link accounts programmatically
-   - See [Hooks & Filters Reference](../developer/Hooks-and-Filters-Reference)
+   - See [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]
 
 3. **Change user identity method:**
    - Try different Identity Key value
@@ -228,8 +228,8 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    ```
 
 3. **See code examples:**
-   - [Hooks & Filters Reference](../developer/Hooks-and-Filters-Reference)
-   - [Code Examples by Use Case](../developer/Code-Examples-By-Use-Case)
+   - [[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]
+   - [[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]]
 
 ---
 
@@ -296,7 +296,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 3. **Check for login page customization:**
    - Some plugins (WooCommerce, custom login plugins) replace wp-login.php
    - Use shortcode instead: `[openid_connect_generic_login_button]`
-   - See [Shortcodes](../Shortcodes) for details
+   - See [[Shortcodes]] for details
 
 ---
 
@@ -459,7 +459,7 @@ define('OIDC_AUTO_LOGIN_BYPASS', true);
 
 1. ✅ Enable logging and review logs
 2. ✅ Check this troubleshooting guide
-3. ✅ Review [FAQ](../FAQ)
+3. ✅ Review [[FAQ]]
 4. ✅ Test with default theme and no other plugins
 5. ✅ Check WordPress and PHP error logs
 
@@ -480,8 +480,8 @@ Include:
 
 ## Related Documentation
 
-- **[Settings Reference](Settings-Reference)** - Understand all configuration options
-- **[Environment Variables & Constants](Configuration-Environment-Variables-Constants)** - Lock settings via code
-- **[Identity Provider Configuration](Identity-Provider-Configuration)** - IDP-specific setup
-- **[FAQ](../FAQ)** - Frequently asked questions
-- **[Hooks & Filters](../developer/Hooks-and-Filters-Reference)** - Extend plugin behavior
+- **[[admin/Settings-Reference|Settings Reference]]** - Understand all configuration options
+- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings via code
+- **[[admin/Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP-specific setup
+- **[[FAQ]]** - Frequently asked questions
+- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters]]** - Extend plugin behavior

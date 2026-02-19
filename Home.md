@@ -50,10 +50,10 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 
 ### Next Steps
 
-- **[Configure all settings](admin/Settings-Reference)** - Explore 31+ configuration options
-- **[Set up environment variables](admin/Configuration-Environment-Variables-Constants)** - Use constants for production
-- **[Customize with hooks](developer/Hooks-and-Filters-Reference)** - Extend authentication behavior
-- **[Troubleshoot issues](admin/Troubleshooting-Common-Issues)** - Common problems & solutions
+- **[[admin/Settings-Reference|Configure all settings]]** - Explore 31+ configuration options
+- **[[admin/Configuration-Environment-Variables-Constants|Set up environment variables]]** - Use constants for production
+- **[[developer/Hooks-and-Filters-Reference|Customize with hooks]]** - Extend authentication behavior
+- **[[admin/Troubleshooting-Common-Issues|Troubleshoot issues]]** - Common problems & solutions
 
 ---
 
@@ -64,25 +64,25 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 You're a WordPress administrator setting up authentication.
 
 **Start here:**
-- **[Settings Reference](admin/Settings-Reference)** - Understand all 31 plugin settings
-- **[Environment Variables & Constants](admin/Configuration-Environment-Variables-Constants)** - Lock down settings for production
-- **[Identity Provider Configuration](admin/Identity-Provider-Configuration)** - General IDP setup guidance
-- **[Troubleshooting Common Issues](admin/Troubleshooting-Common-Issues)** - Fix authentication problems
+- **[[admin/Settings-Reference|Settings Reference]]** - Understand all 31 plugin settings
+- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock down settings for production
+- **[[admin/Identity-Provider-Configuration|Identity Provider Configuration]]** - General IDP setup guidance
+- **[[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix authentication problems
 
 **Popular IDP guides:**
-- [Azure AD](Identity-Provider-Configuration:-Microsoft-Azure-Active-Directory(AD))
-- [Google Workspace](Identity-Provider-Configuration:-Google-Workspace-(G-Suite-Google-Apps))
-- [Keycloak](Identity-Provider-Configuration:-Keycloak)
-- [Amazon Cognito](Identity-Provider-Configuration:-Amazon-Cognito)
-- [Oracle IDCS](Identity-Provider-Configuration:-Oracle-Identity-Cloud-Service-(IDCS))
+- [[Identity-Provider-Configuration:-Microsoft-Azure-Active-Directory(AD)|Azure AD]]
+- [[Identity-Provider-Configuration:-Google-Workspace-(G-Suite-Google-Apps)|Google Workspace]]
+- [[Identity-Provider-Configuration:-Keycloak|Keycloak]]
+- [[Identity-Provider-Configuration:-Amazon-Cognito|Amazon Cognito]]
+- [[Identity-Provider-Configuration:-Oracle-Identity-Cloud-Service-(IDCS)|Oracle IDCS]]
 
 ### 🎨 Customize & Extend (Site Developers)
 
 You're a developer extending the plugin for custom requirements.
 
 **Start here:**
-- **[Hooks & Filters Reference](developer/Hooks-and-Filters-Reference)** - All 22 hooks with working examples
-- **[Code Examples by Use Case](developer/Code-Examples-By-Use-Case)** - Copy-paste code recipes
+- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters Reference]]** - All 22 hooks with working examples
+- **[[developer/Code-Examples-By-Use-Case|Code Examples by Use Case]]** - Copy-paste code recipes
 
 **Common customizations:**
 - Control who can log in (domain restrictions, role-based access)
@@ -92,8 +92,8 @@ You're a developer extending the plugin for custom requirements.
 - Session management and security controls
 
 **Other resources:**
-- **[Shortcodes](Shortcodes)** - Display user information and login buttons
-- **[FAQ](FAQ)** - Frequently asked questions
+- **[[Shortcodes]]** - Display user information and login buttons
+- **[[FAQ]]** - Frequently asked questions
 
 ---
 

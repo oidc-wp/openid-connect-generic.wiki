@@ -5,9 +5,9 @@ Complete reference for all OpenID Connect Generic plugin settings.
 **For WordPress Administrators:** This guide explains every configuration option available in the plugin settings page (Dashboard > Settings > OpenID Connect Client).
 
 **Related Documentation:**
-- [Environment Variables & Constants](Configuration-Environment-Variables-Constants) - Lock settings via code
-- [Troubleshooting Common Issues](Troubleshooting-Common-Issues) - Fix configuration problems
-- [Quick Start](../Home#quick-start) - 5-minute setup guide
+- [[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]] - Lock settings via code
+- [[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]] - Fix configuration problems
+- [[Home#quick-start|Quick Start]] - 5-minute setup guide
 
 ---
 
@@ -45,10 +45,10 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 ```
 
 **Security Implications:**
-- **Auto mode** removes traditional WordPress login access - ensure you have a backup admin account or use the [bypass URL](Troubleshooting-Common-Issues#bypassing-auto-login)
+- **Auto mode** removes traditional WordPress login access - ensure you have a backup admin account or use the [[admin/Troubleshooting-Common-Issues#bypassing-auto-login|bypass URL]]
 - **Button mode** allows mixing OpenID Connect with traditional WordPress logins
 
-**Related Settings:** [Login Button Text](#login-button-text)
+**Related Settings:** [[admin/Settings-Reference#login-button-text|Login Button Text]]
 
 ---
 
@@ -74,7 +74,7 @@ Acme Corp Employee Login
 - Leave empty to use default text
 - Can also be modified via the `openid-connect-generic-login-button-text` filter
 
-**Related Settings:** [Login Type](#login-type)
+**Related Settings:** [[admin/Settings-Reference#login-type|Login Type]]
 
 ---
 
@@ -104,7 +104,7 @@ acme-corp-wp
 - This is not secret - it's safe to store in the database
 - However, locking it via `OIDC_CLIENT_ID` constant prevents admin changes
 
-**Related Settings:** [Client Secret](#client-secret-key)
+**Related Settings:** [[admin/Settings-Reference#client-secret-key|Client Secret]]
 
 ---
 
@@ -135,7 +135,7 @@ super-secret-key-from-your-idp
 2. Store it securely
 3. Configure via constant (recommended) or settings page
 
-**Related Settings:** [Client ID](#client-id)
+**Related Settings:** [[admin/Settings-Reference#client-id|Client ID]]
 
 ---
 
@@ -167,7 +167,7 @@ openid email profile groups
 - Additional scopes depend on your IDP's configuration
 - Your IDP must be configured to allow the requested scopes
 
-**Related Settings:** [Token Refresh Enable](#token-refresh-enable)
+**Related Settings:** [[admin/Settings-Reference#token-refresh-enable|Token Refresh Enable]]
 
 ---
 
@@ -192,7 +192,7 @@ https://example.com/oauth2/authorize
 - Found in your IDP's OpenID Connect configuration (often at `/.well-known/openid-configuration`)
 - Also called "authorization endpoint"
 
-**Related Settings:** [Issuer](#issuer) - Auto-derived from this URL
+**Related Settings:** [[admin/Settings-Reference#issuer|Issuer]] - Auto-derived from this URL
 
 ---
 
@@ -242,7 +242,7 @@ https://example.com/oauth2/token
 - Also used for refresh token operations
 - Found in IDP's `.well-known/openid-configuration`
 
-**Related Settings:** [Token Refresh Enable](#token-refresh-enable)
+**Related Settings:** [[admin/Settings-Reference#token-refresh-enable|Token Refresh Enable]]
 
 ---
 
@@ -268,7 +268,7 @@ https://example.com/oauth2/logout
 - Enables "single sign-out" - logging out of WordPress also logs out of IDP
 - Some IDPs don't provide this endpoint
 
-**Related Settings:** [Redirect on Logout](#redirect-to-the-login-screen-when-session-is-expired)
+**Related Settings:** [[admin/Settings-Reference#redirect-to-the-login-screen-when-session-is-expired|Redirect on Logout]]
 
 ---
 
@@ -299,7 +299,7 @@ https://example.com/.well-known/jwks.json
 - Keys are cached (see JWKS Cache TTL)
 - Usually found at `/.well-known/jwks.json`
 
-**Related Settings:** [JWKS Cache TTL](#jwks-cache-ttl-seconds), [Issuer](#issuer)
+**Related Settings:** [[admin/Settings-Reference#jwks-cache-ttl-seconds|JWKS Cache TTL]], [[admin/Settings-Reference#issuer|Issuer]]
 
 ---
 
@@ -338,7 +338,7 @@ Issuer in JWT:  https://issuer.example.com
 In this case, you must set Issuer to: https://issuer.example.com
 ```
 
-**Related Settings:** [JWKS URI](#jwks-uri), [Login Endpoint URL](#login-endpoint-url)
+**Related Settings:** [[admin/Settings-Reference#jwks-uri|JWKS URI]], [[admin/Settings-Reference#login-endpoint-url|Login Endpoint URL]]
 
 ---
 
@@ -370,7 +370,7 @@ In this case, you must set Issuer to: https://issuer.example.com
 - **High-traffic sites:** Increase to 4-24 hours to reduce IDP requests
 - **Security-critical sites:** Consider 30 minutes if IDP rotates keys frequently
 
-**Related Settings:** [JWKS URI](#jwks-uri)
+**Related Settings:** [[admin/Settings-Reference#jwks-uri|JWKS URI]]
 
 ---
 
@@ -431,7 +431,7 @@ custom_user_id
 - **Email-based identity:** Use `email`
 - **Custom IDP claim:** Use your custom claim name
 
-**Related Settings:** [Identify with User Name](#identify-with-user-name)
+**Related Settings:** [[admin/Settings-Reference#identify-with-user-name|Identify with User Name]]
 
 ---
 
@@ -486,7 +486,7 @@ sub
 - Use `{claim_name}` to insert any claim value
 - Literal text outside braces is preserved
 
-**Related Settings:** [Display Name Formatting](#display-name-formatting)
+**Related Settings:** [[admin/Settings-Reference#display-name-formatting|Display Name Formatting]]
 
 ---
 
@@ -514,7 +514,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - Combine multiple claims with literal text
 - Leave empty to let WordPress determine display name
 
-**Related Settings:** [Email Formatting](#email-formatting)
+**Related Settings:** [[admin/Settings-Reference#email-formatting|Email Formatting]]
 
 ---
 
@@ -537,7 +537,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - Affects how the plugin links IDP accounts to WordPress accounts
 - Most sites should leave this unchecked
 
-**Related Settings:** [Identity Key](#identity-key), [Link Existing Users](#link-existing-users)
+**Related Settings:** [[admin/Settings-Reference#identity-key|Identity Key]], [[admin/Settings-Reference#link-existing-users|Link Existing Users]]
 
 ---
 
@@ -568,7 +568,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - **Slow authentication flows:** Increase to 300-600 seconds
 - **High-security sites:** Keep at 180 or lower
 
-**Related Settings:** [HTTP Request Timeout](#http-request-timeout)
+**Related Settings:** [[admin/Settings-Reference#http-request-timeout|HTTP Request Timeout]]
 
 ---
 
@@ -595,7 +595,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - Not all IDPs support refresh tokens
 - WordPress sessions are separate from IDP token expiration
 
-**Related Settings:** [OpenID Scope](#openid-scope) (must include `offline_access`)
+**Related Settings:** [[admin/Settings-Reference#openid-scope|OpenID Scope]] (must include `offline_access`)
 
 ---
 
@@ -656,7 +656,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - Fix your SSL certificates instead
 - Add your CA certificate to your server's trusted store
 
-**Related Settings:** [Allow Internal IDP](#allow-internal-idp)
+**Related Settings:** [[admin/Settings-Reference#allow-internal-idp|Allow Internal IDP]]
 
 ---
 
@@ -689,7 +689,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - Only enable if you trust your IDP configuration inputs
 - Consider firewall rules as additional protection
 
-**Related Settings:** [Disable SSL Verify](#disable-ssl-verify)
+**Related Settings:** [[admin/Settings-Reference#disable-ssl-verify|Disable SSL Verify]]
 
 ---
 
@@ -716,7 +716,7 @@ Settings that control access and redirects.
 - The login page is always accessible
 - May conflict with some plugins that need public access
 
-**Related Settings:** [Login Type](#login-type) - Often used with Auto Login
+**Related Settings:** [[admin/Settings-Reference#login-type|Login Type]] - Often used with Auto Login
 
 ---
 
@@ -769,7 +769,7 @@ Settings that control user account creation and behavior.
 - Ensure your identity matching is reliable
 - Consider if unauthorized IDP users could match existing WordPress users
 
-**Related Settings:** [Identify with User Name](#identify-with-user-name), [Identity Key](#identity-key)
+**Related Settings:** [[admin/Settings-Reference#identify-with-user-name|Identify with User Name]], [Identity Key](#identity-key)
 
 ---
 
@@ -914,14 +914,14 @@ Settings for debugging and troubleshooting.
 
 ## Environment Variables & Constants
 
-Many settings can be locked via PHP constants to prevent admin changes. See [Configuration Environment Variables & Constants](Configuration-Environment-Variables-Constants) for complete list.
+Many settings can be locked via PHP constants to prevent admin changes. See [[admin/Configuration-Environment-Variables-Constants|Configuration Environment Variables & Constants]] for complete list.
 
 ---
 
 ## Related Documentation
 
-- **[Environment Variables & Constants](Configuration-Environment-Variables-Constants)** - Lock settings for production
-- **[Troubleshooting Common Issues](Troubleshooting-Common-Issues)** - Fix configuration problems
-- **[Identity Provider Configuration](Identity-Provider-Configuration)** - IDP setup guidance
-- **[Quick Start](../Home#quick-start)** - Get started in 5 minutes
-- **[Hooks & Filters](../developer/Hooks-and-Filters-Reference)** - Extend plugin behavior
+- **[[admin/Configuration-Environment-Variables-Constants|Environment Variables & Constants]]** - Lock settings for production
+- **[[admin/Troubleshooting-Common-Issues|Troubleshooting Common Issues]]** - Fix configuration problems
+- **[[admin/Identity-Provider-Configuration|Identity Provider Configuration]]** - IDP setup guidance
+- **[[Home#quick-start|Quick Start]]** - Get started in 5 minutes
+- **[[developer/Hooks-and-Filters-Reference|Hooks & Filters]]** - Extend plugin behavior
