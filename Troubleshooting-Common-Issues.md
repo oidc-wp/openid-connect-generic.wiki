@@ -62,9 +62,24 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 ---
 
-### "State not found" or "State expired"
+### "Your login could not be linked to an existing account"
 
-**Cause:** OAuth state parameter is missing or expired (security timeout).
+**Cause:** Since 3.11.4, Link Existing Users only links an account when the IDP confirms the email address is verified. With [[Enable Logging|Settings-Reference#enable-logging]] on, the log shows which check failed:
+
+- `link-email-not-verified`: the IDP says the email address is not verified. Verify it at the IDP.
+- `link-requires-verified-email`: the IDP doesn't send `email_verified` (for example, Microsoft Entra ID), or you link by user name.
+- `link-identity-mismatch`: the WordPress account is already linked to a different IDP identity.
+
+**Solutions:**
+1. **Require verified email at the IDP** so it sends `email_verified: true`
+2. **For `link-requires-verified-email`:** if your IDP stops people from using an email address or user name that belongs to someone else, check [[Link Users Without Verified Email|Settings-Reference#link-users-without-verified-email]]
+3. **For `link-identity-mismatch`:** remove the old link by deleting the user's `openid-connect-generic-subject-identity` user meta, then log in again
+
+---
+
+### "Invalid state" or "Missing state"
+
+**Cause:** The login state is missing, expired, already used, or was started in a different browser. Since 3.11.4 the state is tied to the browser that started the login with the `openid-connect-generic-browser` cookie.
 
 **Solutions:**
 1. **Increase state time limit:**
@@ -74,13 +89,18 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 2. **Check for caching interference:**
    - Object caching (Redis, Memcached) may be flushing transients too aggressively
-   - Add exception for `oidc_state_*` transients
+   - Add exception for `openid-connect-generic-state--*` transients
+   - Page caching must not cache `wp-login.php` (including `?openid-connect-generic-start=` URLs) or the callback URL
 
-3. **Browser taking too long:**
+3. **Cookie blocked or login finished in another browser:**
+   - The `openid-connect-generic-browser` cookie must reach the callback URL. Check that a proxy or CDN doesn't strip cookies.
+   - Users must finish the login in the browser they started it in. Copying a login URL into a different browser fails.
+
+4. **Browser taking too long:**
    - Users may be sitting on IDP login page too long
    - Educate users to complete login promptly
 
-4. **Clock synchronization:**
+5. **Clock synchronization:**
    - Ensure server time is accurate (NTP)
    - Time skew can cause state expiration issues
 

@@ -34,6 +34,7 @@ When a setting is defined as a constant, it **overrides** the database value and
 - **JWKS Endpoint URL:** `OIDC_ENDPOINT_JWKS_URL`
 - **Issuer:** `OIDC_ISSUER`
 - **ACR values:** `OIDC_ACR_VALUES`
+- **Use PKCE:** `OIDC_ENABLE_PKCE` (boolean)
 
 ### Authorization Settings
 
@@ -43,6 +44,7 @@ When a setting is defined as a constant, it **overrides** the database value and
 
 - **Create user if does not exist:** `OIDC_CREATE_IF_DOES_NOT_EXIST` (boolean)
 - **Link Existing Users:** `OIDC_LINK_EXISTING_USERS` (boolean)
+- **Link Users Without Verified Email:** `OIDC_LINK_UNVERIFIED_USERS` (boolean). Only set to `true` if your IDP stops people from using an email address or user name that belongs to someone else; see [[Settings Reference|Settings-Reference#link-users-without-verified-email]].
 - **Redirect User Back to Origin Page:** `OIDC_REDIRECT_USER_BACK` (boolean)
 - **Redirect on Logout:** `OIDC_REDIRECT_ON_LOGOUT` (boolean)
 
@@ -95,6 +97,9 @@ define('OIDC_ISSUER', 'https://issuer.example.com');
 
 // Scope
 define('OIDC_CLIENT_SCOPE', 'openid email profile');
+
+// Security: PKCE
+define('OIDC_ENABLE_PKCE', true);
 
 // Enforce SSO for entire site
 define('OIDC_LOGIN_TYPE', 'auto');

@@ -517,6 +517,7 @@ Dr. {family_name}                 - "Dr. Smith"
 **Notes:**
 - Affects how the plugin links IDP accounts to WordPress accounts
 - Most sites should leave this unchecked
+- Since 3.11.4, [Link Existing Users](#link-existing-users) only links by user name when [Link Users Without Verified Email](#link-users-without-verified-email) is also checked
 
 
 ---
@@ -547,6 +548,40 @@ Dr. {family_name}                 - "Dr. Smith"
 - **Most sites:** Keep default (180 seconds)
 - **Slow authentication flows:** Increase to 300-600 seconds
 - **High-security sites:** Keep at 180 or lower
+
+**Notes:**
+- Since 3.11.4, the state is tied to the browser that started the login (with the `openid-connect-generic-browser` cookie) and can only be used once
+
+
+---
+
+### Use PKCE
+
+**Setting Name:** `enable_pkce`
+**Environment Variable:** `OIDC_ENABLE_PKCE`
+**Location:** Settings > OpenID Connect Client > Client Settings
+
+**Purpose:** Send a PKCE (S256) code challenge with each login and the matching code verifier when exchanging the authorization code for tokens.
+
+**Default:** Checked for new installs. Unchecked for sites that updated from 3.11.3 or earlier.
+
+**Example:**
+```php
+define( 'OIDC_ENABLE_PKCE', true );
+```
+
+**Security Implications:**
+- PKCE stops a stolen authorization code from being exchanged for tokens by anyone except the browser session that started the login
+- Recommended by current OAuth 2.0 security guidance, even for clients with a Client Secret
+
+**When to Disable:**
+- Only if your IDP rejects the login when PKCE parameters are sent. Most IDPs support it.
+
+**Notes:**
+- Added in 3.11.4
+- After turning it on, log in once in a private window to confirm your IDP accepts it
+
+**Related Settings:** [Client Secret Key](#client-secret-key), [State Time Limit](#state-time-limit)
 
 
 ---
@@ -738,11 +773,56 @@ Settings that control user account creation and behavior.
 
 **Behavior:**
 - If unchecked: Returns error if user exists but isn't linked
-- If checked: Automatically links and logs in matching user
+- If checked: Links and logs in the matching user when the IDP sends `email_verified: true`
+- Never links when the IDP sends `email_verified: false`
+- Links when the IDP doesn't send `email_verified`, or when matching by user name, only if [Link Users Without Verified Email](#link-users-without-verified-email) is checked
+- An account already linked to a different IDP identity is only re-linked when the email is verified
 
 **Security Consideration:**
-- Ensure your identity matching is reliable
-- Consider if unauthorized IDP users could match existing WordPress users
+- Matching by email is only safe when the IDP verifies email addresses. The plugin checks the `email_verified` claim for this.
+
+**Related Settings:** [Link Users Without Verified Email](#link-users-without-verified-email), [Identify with User Name](#identify-with-user-name)
+
+
+---
+
+### Link Users Without Verified Email
+
+**Setting Name:** `link_unverified_users`
+**Environment Variable:** `OIDC_LINK_UNVERIFIED_USERS`
+**Location:** Settings > OpenID Connect Client > User Settings
+
+**Purpose:** Let [Link Existing Users](#link-existing-users) link an account when the IDP doesn't send the `email_verified` claim, or when [Identify with User Name](#identify-with-user-name) is checked.
+
+**Default:** Unchecked for new installs. Checked during the 3.11.4 update on sites that already had Link Existing Users on, with an admin notice asking you to review it.
+
+**When to Enable:**
+- Your IDP doesn't send `email_verified` (for example, Microsoft Entra ID) and existing users can no longer log in
+- You link accounts by user name
+
+**Example:**
+```php
+define( 'OIDC_LINK_EXISTING_USERS', true );
+define( 'OIDC_LINK_UNVERIFIED_USERS', true );
+```
+
+**Security Implications:**
+- Only enable this if your IDP stops people from using an email address or user name that belongs to someone else
+- Otherwise anyone who can sign in to the IDP could log in as an existing WordPress user, including administrators
+- Has no effect when the IDP sends `email_verified: false`; those accounts are never linked
+
+**Checking your IDP:**
+1. Turn this setting off and turn on [Enable Logging](#enable-logging)
+2. Create a WordPress test user whose email matches an IDP account that has never logged in to the site
+3. Log in with that IDP account
+4. If the login works, your IDP sends `email_verified` and you can leave this setting off. If the log shows `link-requires-verified-email`, your IDP doesn't send it.
+
+**Notes:**
+- Added in 3.11.4
+- Only affects the first login that links an account. Users already linked to their IDP identity keep logging in either way.
+- Turning the setting off also clears the admin notice
+
+**Related Settings:** [Link Existing Users](#link-existing-users), [Identify with User Name](#identify-with-user-name)
 
 
 ---
