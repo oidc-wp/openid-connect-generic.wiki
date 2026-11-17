@@ -5,6 +5,7 @@
 - [[Settings Reference|Settings-Reference]]
 - [[Environment Variables & Constants|Configuration-Environment-Variables-Constants]]
 - [[Identity Provider Configuration|Identity-Provider-Configuration]]
+- [[Multisite]]
 
 ### 🎨 Customize & Extend
 - [[Hooks & Filters Reference|Hooks-and-Filters-Reference]]

@@ -13,7 +13,7 @@ Get up and running with OpenID Connect in 5 minutes:
 
 ### 1. Install the Plugin
 
-Install via WordPress.org plugin repository (search for "OpenID Connect Generic Client") or manually upload to `/wp-content/plugins/`.
+Install via WordPress.org plugin repository (search for "OpenID Connect Generic Client") or manually upload to `/wp-content/plugins/`. A copy downloaded from GitHub needs one extra step; see [Installing from Source](#installing-from-source).
 
 ### 2. Gather IDP Information
 
@@ -109,14 +109,19 @@ You're a developer extending the plugin for custom requirements.
 
 ### Manual
 
+1. Download the plugin from [WordPress.org](https://wordpress.org/plugins/daggerhart-openid-connect-generic/)
 1. Upload to the `/wp-content/plugins/` directory
 1. Activate the plugin
 1. Visit Settings > OpenID Connect Client and configure to meet your needs
 
-### Composer
+### Installing from Source
 
-[OpenID Connect Generic on packagist](https://packagist.org/packages/daggerhart/openid-connect-generic)
+The GitHub repository and its "Download ZIP" button contain the source code, without the `vendor/` folder the plugin needs. Activating that copy fails with a fatal error about `vendor/autoload.php`.
 
-Installation:
+To run the plugin from source, install its dependencies with [Composer](https://getcomposer.org/) in the plugin folder before activating it:
 
-`composer require daggerhart/openid-connect-generic`
+```bash
+cd wp-content/plugins/openid-connect-generic
+composer install --no-dev
+```
+

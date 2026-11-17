@@ -194,4 +194,11 @@ For complete documentation of all settings, see [[Settings Reference|Settings-Re
 - Configure via admin UI
 - Re-enable constant when testing is complete
 
+---
+
+## Related Documentation
+
+- [[Settings Reference|Settings-Reference]] - What each setting does
+- [[Multisite]] - Sharing one configuration across a multisite network
+
 

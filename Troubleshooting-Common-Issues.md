@@ -8,6 +8,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 ## Table of Contents
 
+- [Activation Errors](#activation-errors)
 - [Authentication Failures](#authentication-failures)
 - [Token Validation Errors](#token-validation-errors)
 - [User Creation Issues](#user-creation-issues)
@@ -16,6 +17,20 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 - [Redirect Issues](#redirect-issues)
 - [Session and Token Problems](#session-and-token-problems)
 - [Logging and Debugging](#logging-and-debugging)
+
+---
+
+## Activation Errors
+
+### "Plugin could not be activated because it triggered a fatal error" (`vendor/autoload.php`)
+
+**Symptoms:** Activation fails with a warning like `require_once(.../openid-connect-generic/vendor/autoload.php): failed to open stream: No such file or directory`.
+
+**Cause:** The plugin was installed from the GitHub source code (the repository or its "Download ZIP" button), which doesn't include the `vendor/` folder.
+
+**Solution:**
+- Install the plugin from [WordPress.org](https://wordpress.org/plugins/daggerhart-openid-connect-generic/) (**Plugins > Add New**), which includes everything it needs.
+- Or, to run it from source, run `composer install --no-dev` in the plugin folder, then activate it. See [[Installing from Source|Home#installing-from-source]].
 
 ---
 
