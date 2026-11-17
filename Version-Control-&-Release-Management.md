@@ -118,7 +118,7 @@ When a release is published a GitHub Action will be triggered to build a release
 
 ## Post-Release Finalization
 
-Once the release has been deployed, merge `main` into `develop` so that `develop` includes all of the work that was done in the release branch and is aware of the current state of `main`.
+Once the release has been deployed, merge `main` into `develop` through a Pull Request, using a merge commit rather than a squash merge, so that `develop` includes all of the work that was done in the release branch and is aware of the current state of `main`.
 
 
 ***
