@@ -43,6 +43,7 @@ Learn more: [WordPress Plugin API](https://developer.wordpress.org/plugins/hooks
 - [openid-connect-generic-state-not-found](#openid-connect-generic-state-not-found) - Handle missing state (potential attack)
 - [openid-connect-generic-state-expired](#openid-connect-generic-state-expired) - Handle expired state
 - [openid-connect-generic-new-state-value](#openid-connect-generic-new-state-value) - Modify OAuth state data
+- [openid-connect-generic-browser-cookie-name](#openid-connect-generic-browser-cookie-name) - Change the login cookie name
 
 ### Token & Request Hooks
 - [openid-connect-modify-token-response-before-validation](#openid-connect-modify-token-response-before-validation) - Modify token response
@@ -611,6 +612,42 @@ add_filter('openid-connect-generic-new-state-value', function($state_value, $cli
 - Keep state data small - large data can cause issues
 - State is deleted after successful authentication
 - Use for temporary tracking only, not long-term storage
+
+---
+
+### `openid-connect-generic-browser-cookie-name`
+
+**Type:** Filter
+**Purpose:** Change the name of the cookie that ties a login to the browser that started it.
+
+**Parameters:**
+- `$name` (string) - The cookie name. Default: `wp-openid_connect_generic_browser`
+
+**Use Cases:**
+- A host or proxy only passes cookies with certain names to PHP, and the default name isn't one of them
+
+**Example: Use a Host-Approved Cookie Name**
+```php
+/**
+ * Use a cookie name this host passes through to WordPress.
+ *
+ * @param string $name The default cookie name.
+ *
+ * @return string
+ */
+add_filter( 'openid-connect-generic-browser-cookie-name', function ( $name ) {
+	return 'wordpress_oidc_browser';
+} );
+```
+
+**Notes:**
+- Since 3.11.5.
+- Use letters, numbers, hyphens and underscores only. Any other value is ignored and the default is used.
+- Add the filter in a plugin, must-use plugin or the theme's `functions.php`, and don't make it conditional: the login page, the login URL and the callback must all use the same name.
+- Changing the name invalidates logins in progress, so users who were mid-login need to start again.
+- If logins fail with "Invalid state", enable logging: a log entry of type `invalid-state` that says "Browser cookie missing from the request." means the cookie isn't reaching WordPress. See [[Troubleshooting|Troubleshooting-Common-Issues#invalid-state-or-missing-state]].
+
+**Related Hooks:** [openid-connect-generic-state-not-found](#openid-connect-generic-state-not-found)
 
 ---
 

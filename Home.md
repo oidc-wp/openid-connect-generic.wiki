@@ -81,7 +81,7 @@ You're a WordPress administrator setting up authentication.
 You're a developer extending the plugin for custom requirements.
 
 **Start here:**
-- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 22 hooks with working examples
+- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 23 hooks with working examples
 - **[[Code Examples by Use Case|Code-Examples-By-Use-Case]]** - Copy-paste code recipes
 
 **Common customizations:**

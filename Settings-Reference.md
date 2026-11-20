@@ -550,7 +550,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - **High-security sites:** Keep at 180 or lower
 
 **Notes:**
-- Since 3.11.4, the state is tied to the browser that started the login (with the `openid-connect-generic-browser` cookie) and can only be used once
+- Since 3.11.4, the state is tied to the browser that started the login (with the `wp-openid_connect_generic_browser` cookie; `openid-connect-generic-browser` in 3.11.4) and can only be used once
 
 
 ---

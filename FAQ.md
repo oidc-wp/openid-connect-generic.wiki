@@ -266,7 +266,7 @@ The plugin supports one IDP at a time. For multiple IDPs:
 
 ## What hooks and filters are available?
 
-The plugin provides 22 hooks for customization:
+The plugin provides 23 hooks for customization:
 
 **Most Popular:**
 - `openid-connect-generic-user-login-test` - Control who can log in
@@ -291,7 +291,7 @@ The plugin provides 22 hooks for customization:
 - **[[Troubleshooting Common Issues|Troubleshooting-Common-Issues]]** - Fix problems
 
 ### For Site Developers
-- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 22 hooks with examples
+- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 23 hooks with examples
 - **[[Code Examples by Use Case|Code-Examples-By-Use-Case]]** - Copy-paste code recipes
 - **[[Shortcodes]]** - Display user info and login buttons
 

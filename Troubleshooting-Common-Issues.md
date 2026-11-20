@@ -94,7 +94,12 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 ### "Invalid state" or "Missing state"
 
-**Cause:** The login state is missing, expired, already used, or was started in a different browser. Since 3.11.4 the state is tied to the browser that started the login with the `openid-connect-generic-browser` cookie.
+**Cause:** The login state is missing, expired, already used, or was started in a different browser. Since 3.11.4 the state is tied to the browser that started the login with a cookie, named `wp-openid_connect_generic_browser` since 3.11.5 (`openid-connect-generic-browser` in 3.11.4).
+
+**Find the cause:** enable logging (Settings > OpenID Connect Client > Enable Logging), try the login again, and look for a log entry of type `invalid-state` (3.11.5 and later). It says which check failed:
+- "State not found or expired." - see solutions 1, 2 and 4
+- "Browser cookie missing from the request." - see solution 3
+- "Browser cookie does not match the state." or "State is not linked to a browser." - the login was finished in a different browser, or the login page was served from a cache
 
 **Solutions:**
 1. **Increase state time limit:**
@@ -108,7 +113,8 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    - Page caching must not cache `wp-login.php` (including `?openid-connect-generic-start=` URLs) or the callback URL
 
 3. **Cookie blocked or login finished in another browser:**
-   - The `openid-connect-generic-browser` cookie must reach the callback URL. Check that a proxy or CDN doesn't strip cookies.
+   - The login cookie must reach the callback URL. Some managed hosts (such as Pantheon) only pass cookies with WordPress-style names to PHP; 3.11.4 used a name they strip, so update to 3.11.5 or later.
+   - If a proxy, CDN or host still strips the cookie, change its name with the [[openid-connect-generic-browser-cookie-name|Hooks-and-Filters-Reference#openid-connect-generic-browser-cookie-name]] filter.
    - Users must finish the login in the browser they started it in. Copying a login URL into a different browser fails.
 
 4. **Browser taking too long:**
