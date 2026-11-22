@@ -215,6 +215,19 @@ AWS's managed authentication service.
 
 ---
 
+### ZITADEL
+
+Open-source identity platform, available as ZITADEL Cloud or self-hosted.
+
+**[[View ZITADEL Configuration Guide →|Identity-Provider-Configuration:-ZITADEL]]**
+
+**Key notes:**
+- Organization scope selects the tenant in multi-tenant setups
+- Set the application's Authentication Method to Post
+- Post Logout URIs must include the WordPress logout address
+
+---
+
 ### Oracle Identity Cloud Service (IDCS)
 
 Oracle's cloud-based identity management platform.
