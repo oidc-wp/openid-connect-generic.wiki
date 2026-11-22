@@ -48,3 +48,21 @@ This will provide all of the endpoints needed for configuring the plugin, as wel
 9. "Enable Refresh Token" should be checked.
 
 With this setup you should now be able to login with your Keycloak server as the IDP and logout of WordPress & Keycloak resulting with being taken back to the WordPress login screen.
+
+# Logout Redirect
+
+When the plugin's "End Session Endpoint URL" is set, logging out of WordPress also ends the Keycloak session and then sends the user back to the WordPress login screen. Keycloak only redirects back to addresses listed in the client's **Valid post logout redirect URIs** setting (in the client's "Login settings"), which newer versions of Keycloak require separately from "Valid Redirect URIs".
+
+Add your site there, for example:
+
+```
+https://example.com/*
+```
+
+If it's missing, logging out ends on a Keycloak error page with `invalid_redirect_uri`, naming the `wp-login.php?loggedout=true` address the plugin sent.
+
+# Related Documentation
+
+- [[Identity Provider Configuration|Identity-Provider-Configuration]]
+- [[Settings Reference|Settings-Reference]]
+- [[Troubleshooting Common Issues|Troubleshooting-Common-Issues]]
