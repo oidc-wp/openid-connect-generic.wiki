@@ -550,7 +550,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - **High-security sites:** Keep at 180 or lower
 
 **Notes:**
-- Since 3.11.4, the state is tied to the browser that started the login (with the `wp-openid_connect_generic_browser` cookie; `openid-connect-generic-browser` in 3.11.4) and can only be used once
+- Since 3.11.4, the state is tied to the browser that started the login (with the `wordpress_openid_connect_generic_browser` cookie; `wp-openid_connect_generic_browser` in 3.11.5, `openid-connect-generic-browser` in 3.11.4) and can only be used once
 
 
 ---
@@ -776,7 +776,7 @@ Settings that control user account creation and behavior.
 - If checked: Links and logs in the matching user when the IDP sends `email_verified: true`
 - Never links when the IDP sends `email_verified: false`
 - Links when the IDP doesn't send `email_verified`, or when matching by user name, only if [Link Users Without Verified Email](#link-users-without-verified-email) is checked
-- An account already linked to a different IDP identity is only re-linked when the email is verified
+- An account already linked to a different IDP identity is never re-linked (since 3.11.6). The login fails with `link-identity-mismatch`; see [[Troubleshooting|Troubleshooting-Common-Issues#your-login-could-not-be-linked-to-an-existing-account]]
 
 **Security Consideration:**
 - Matching by email is only safe when the IDP verifies email addresses. The plugin checks the `email_verified` claim for this.

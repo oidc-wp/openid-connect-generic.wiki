@@ -621,10 +621,10 @@ add_filter('openid-connect-generic-new-state-value', function($state_value, $cli
 **Purpose:** Change the name of the cookie that ties a login to the browser that started it.
 
 **Parameters:**
-- `$name` (string) - The cookie name. Default: `wp-openid_connect_generic_browser`
+- `$name` (string) - The cookie name. Default: `wordpress_openid_connect_generic_browser` (`wp-openid_connect_generic_browser` in 3.11.5)
 
 **Use Cases:**
-- A host or proxy only passes cookies with certain names to PHP, and the default name isn't one of them
+- A host or proxy only passes cookies with certain names to PHP, and the default name isn't one of them. The default starts with `wordpress_`, which WP Engine and Pantheon pass through
 
 **Example: Use a Host-Approved Cookie Name**
 ```php

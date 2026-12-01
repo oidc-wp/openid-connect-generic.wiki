@@ -83,18 +83,18 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 - `link-email-not-verified`: the IDP says the email address is not verified. Verify it at the IDP.
 - `link-requires-verified-email`: the IDP doesn't send `email_verified` (for example, Microsoft Entra ID), or you link by user name.
-- `link-identity-mismatch`: the WordPress account is already linked to a different IDP identity.
+- `link-identity-mismatch`: the WordPress account is already linked to a different IDP identity. Since 3.11.6, an existing link is never replaced, even when the email is verified.
 
 **Solutions:**
 1. **Require verified email at the IDP** so it sends `email_verified: true`
 2. **For `link-requires-verified-email`:** if your IDP stops people from using an email address or user name that belongs to someone else, check [[Link Users Without Verified Email|Settings-Reference#link-users-without-verified-email]]
-3. **For `link-identity-mismatch`:** remove the old link by deleting the user's `openid-connect-generic-subject-identity` user meta, then log in again
+3. **For `link-identity-mismatch`:** remove the old link by deleting the user's `openid-connect-generic-subject-identity` user meta, then log in again. When moving to a new IDP where every user's `sub` changes, clear the links first: `wp user meta delete <user-id> openid-connect-generic-subject-identity`
 
 ---
 
 ### "Invalid state" or "Missing state"
 
-**Cause:** The login state is missing, expired, already used, or was started in a different browser. Since 3.11.4 the state is tied to the browser that started the login with a cookie, named `wp-openid_connect_generic_browser` since 3.11.5 (`openid-connect-generic-browser` in 3.11.4).
+**Cause:** The login state is missing, expired, already used, or was started in a different browser. Since 3.11.4 the state is tied to the browser that started the login with a cookie, named `wordpress_openid_connect_generic_browser` since 3.11.6 (`wp-openid_connect_generic_browser` in 3.11.5, `openid-connect-generic-browser` in 3.11.4).
 
 **Find the cause:** enable logging (Settings > OpenID Connect Client > Enable Logging), try the login again, and look for a log entry of type `invalid-state` (3.11.5 and later). It says which check failed:
 - "State not found or expired." - see solutions 1, 2 and 4
@@ -113,7 +113,8 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    - Page caching must not cache `wp-login.php` (including `?openid-connect-generic-start=` URLs) or the callback URL
 
 3. **Cookie blocked or login finished in another browser:**
-   - The login cookie must reach the callback URL. Some managed hosts (such as Pantheon) only pass cookies with WordPress-style names to PHP; 3.11.4 used a name they strip, so update to 3.11.5 or later.
+   - The login cookie must reach the callback URL. Managed hosts such as WP Engine and Pantheon only pass cookies with WordPress-style names to PHP. 3.11.4 used a name they strip, and WP Engine also strips the 3.11.5 name on the Alternate Redirect URI callback (`/openid-connect-authorize`), so update to 3.11.6 or later.
+   - If you added the `openid-connect-generic-browser-cookie-name` filter as a workaround on 3.11.5, you can remove it after updating to 3.11.6.
    - If a proxy, CDN or host still strips the cookie, change its name with the [[openid-connect-generic-browser-cookie-name|Hooks-and-Filters-Reference#openid-connect-generic-browser-cookie-name]] filter.
    - Users must finish the login in the browser they started it in. Copying a login URL into a different browser fails.
 
