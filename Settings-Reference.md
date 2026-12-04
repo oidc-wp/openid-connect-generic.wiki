@@ -469,6 +469,9 @@ sub
 - Use `{claim_name}` to insert any claim value
 - Literal text outside braces is preserved
 
+**Notes:**
+- The IDP's `email_verified` claim describes the `email` claim. Since 3.11.7, if this template produces a different address, [Link Existing Users](#link-existing-users) treats it as unverified and only links when [Link Users Without Verified Email](#link-users-without-verified-email) is checked
+
 
 ---
 
@@ -518,6 +521,7 @@ Dr. {family_name}                 - "Dr. Smith"
 - Affects how the plugin links IDP accounts to WordPress accounts
 - Most sites should leave this unchecked
 - Since 3.11.4, [Link Existing Users](#link-existing-users) only links by user name when [Link Users Without Verified Email](#link-users-without-verified-email) is also checked
+- Since 3.11.7, the user name from the IDP must be the same as the WordPress user name, apart from letter case. It is compared before WordPress removes accents and other characters, so `josé` does not link to `jose`. For an email-style name such as `jane@example.com`, only the part before the `@` is compared
 
 
 ---
@@ -775,8 +779,9 @@ Settings that control user account creation and behavior.
 - If unchecked: Returns error if user exists but isn't linked
 - If checked: Links and logs in the matching user when the IDP sends `email_verified: true`
 - Never links when the IDP sends `email_verified: false`
+- Since 3.11.7, only links when the email address or user name from the IDP is the same as the one on the WordPress account, apart from letter case. Otherwise the login fails with `link-user-mismatch`
 - Links when the IDP doesn't send `email_verified`, or when matching by user name, only if [Link Users Without Verified Email](#link-users-without-verified-email) is checked
-- An account already linked to a different IDP identity is never re-linked (since 3.11.6). The login fails with `link-identity-mismatch`; see [[Troubleshooting|Troubleshooting-Common-Issues#your-login-could-not-be-linked-to-an-existing-account]]
+- An account already linked to a different IDP identity is never re-linked (since 3.11.6). The login fails with `link-identity-mismatch`. For all of these errors, see [[Troubleshooting|Troubleshooting-Common-Issues#your-login-could-not-be-linked-to-an-existing-account]]
 
 **Security Consideration:**
 - Matching by email is only safe when the IDP verifies email addresses. The plugin checks the `email_verified` claim for this.
@@ -799,6 +804,7 @@ Settings that control user account creation and behavior.
 **When to Enable:**
 - Your IDP doesn't send `email_verified` (for example, Microsoft Entra ID) and existing users can no longer log in
 - You link accounts by user name
+- [Email Formatting](#email-formatting) builds the address from a claim other than `email` (since 3.11.7)
 
 **Example:**
 ```php

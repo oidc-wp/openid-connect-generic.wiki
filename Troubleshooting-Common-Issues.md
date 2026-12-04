@@ -79,16 +79,18 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 ### "Your login could not be linked to an existing account"
 
-**Cause:** Since 3.11.4, Link Existing Users only links an account when the IDP confirms the email address is verified. With [[Enable Logging|Settings-Reference#enable-logging]] on, the log shows which check failed:
+**Cause:** Since 3.11.4, Link Existing Users only links an account when the IDP confirms the email address is verified. Since 3.11.7, the email address or user name from the IDP must also be the same as the one on the WordPress account. With [[Enable Logging|Settings-Reference#enable-logging]] on, the log shows which check failed:
 
+- `link-user-mismatch`: the email address (or user name, with Identify with User Name) from the IDP is not the same as the one stored on the matching WordPress account. Only letter case may differ. An accented letter, as in `josé` and `jose`, is a difference.
 - `link-email-not-verified`: the IDP says the email address is not verified. Verify it at the IDP.
-- `link-requires-verified-email`: the IDP doesn't send `email_verified` (for example, Microsoft Entra ID), or you link by user name.
-- `link-identity-mismatch`: the WordPress account is already linked to a different IDP identity. Since 3.11.6, an existing link is never replaced, even when the email is verified.
+- `link-requires-verified-email`: the IDP doesn't send `email_verified` (for example, Microsoft Entra ID), you link by user name, or [[Email Formatting|Settings-Reference#email-formatting]] builds an address that is not the IDP's `email` claim.
+- `link-identity-mismatch`: the WordPress account is already linked to a different IDP identity. Since 3.11.6, an existing link is never replaced, even when the email is verified. Since 3.11.7 the stored identity must be exactly what the IDP sends, so this also happens when the IDP sends a `sub` that differs only by letter case or accents. The log then also has the line "No user has exactly this subject identity".
 
 **Solutions:**
 1. **Require verified email at the IDP** so it sends `email_verified: true`
-2. **For `link-requires-verified-email`:** if your IDP stops people from using an email address or user name that belongs to someone else, check [[Link Users Without Verified Email|Settings-Reference#link-users-without-verified-email]]
-3. **For `link-identity-mismatch`:** remove the old link by deleting the user's `openid-connect-generic-subject-identity` user meta, then log in again. When moving to a new IDP where every user's `sub` changes, clear the links first: `wp user meta delete <user-id> openid-connect-generic-subject-identity`
+2. **For `link-user-mismatch`:** correct the email address or user name on the WordPress account so it is the same as the IDP's. With Identify with User Name, an email-style IDP name such as `jane@example.com` is compared by the part before the `@`, so it matches the WordPress user name `jane`
+3. **For `link-requires-verified-email`:** if your IDP stops people from using an email address or user name that belongs to someone else, check [[Link Users Without Verified Email|Settings-Reference#link-users-without-verified-email]]
+4. **For `link-identity-mismatch`:** remove the old link by deleting the user's `openid-connect-generic-subject-identity` user meta, then log in again. When moving to a new IDP where every user's `sub` changes, clear the links first: `wp user meta delete <user-id> openid-connect-generic-subject-identity`
 
 ---
 
