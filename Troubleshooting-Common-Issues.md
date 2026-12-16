@@ -22,15 +22,16 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 
 ## Activation Errors
 
-### "Plugin could not be activated because it triggered a fatal error" (`vendor/autoload.php`)
+### "OpenID Connect Generic is not running because its dependencies are missing"
 
-**Symptoms:** Activation fails with a warning like `require_once(.../openid-connect-generic/vendor/autoload.php): failed to open stream: No such file or directory`.
+**Symptoms:** An admin notice with this message, and no login button. Before 3.12.0, activation failed instead with a fatal error like `require_once(.../openid-connect-generic/vendor/autoload.php): failed to open stream: No such file or directory`.
 
-**Cause:** The plugin was installed from the GitHub source code (the repository or its "Download ZIP" button), which doesn't include the `vendor/` folder.
+**Cause:** The plugin was installed from the GitHub source code (the repository or its "Download ZIP" button), which doesn't include the `vendor/` folder. With a Packagist install, the site isn't loading the project's `vendor/autoload.php`.
 
 **Solution:**
 - Install the plugin from [WordPress.org](https://wordpress.org/plugins/daggerhart-openid-connect-generic/) (**Plugins > Add New**), which includes everything it needs.
 - Or, to run it from source, run `composer install --no-dev` in the plugin folder, then activate it. See [[Installing from Source|Home#installing-from-source]].
+- For a Packagist install, load the project's `vendor/autoload.php` in `wp-config.php` (Bedrock does this already). See [[Installing with Composer|Home#installing-with-composer]].
 
 ---
 
@@ -150,6 +151,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 3. **Common issuer patterns:**
    ```
    Azure AD: https://login.microsoftonline.com/{tenant-id}/v2.0
+   Entra ID multitenant: https://login.microsoftonline.com/{tenantid}/v2.0
    Google: https://accounts.google.com
    Keycloak: https://keycloak.example.com/realms/{realm-name}
    ```
@@ -394,10 +396,10 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 **Cause:** Token expiration or session management issues.
 
 **Solutions:**
-1. **Enable Refresh Tokens:**
-   - Settings > OpenID Connect Client > Token Refresh Enable
-   - Add `offline_access` to OpenID Scope
-   - IDP must support refresh tokens
+1. **Check token refresh (since 3.12.0):**
+   - With Token Refresh Enable on (the default), users are logged out when their access token expires and the IDP rejects the refresh
+   - Enable logging and look for `request_new_tokens` entries followed by an error
+   - If your IDP rejects refresh requests, fix its refresh token settings or turn off Token Refresh Enable. See [[Token Refresh Enable|Settings-Reference#token-refresh-enable]]
 
 2. **Check WordPress session settings:**
    - WordPress sessions are separate from IDP tokens

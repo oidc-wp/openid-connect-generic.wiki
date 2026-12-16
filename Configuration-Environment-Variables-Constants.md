@@ -23,7 +23,7 @@ When a setting is defined as a constant, it **overrides** the database value and
 
 ### Client Settings
 
-- **Login Type:** `OIDC_LOGIN_TYPE` ('button' or 'auto')
+- **Login Type:** `OIDC_LOGIN_TYPE` ('button', 'auto' or 'shortcode')
 - **Client ID:** `OIDC_CLIENT_ID`
 - **Client Secret Key:** `OIDC_CLIENT_SECRET`
 - **OpenID Scope:** `OIDC_CLIENT_SCOPE` (space-separated)

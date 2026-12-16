@@ -68,7 +68,7 @@ define('OIDC_ENDPOINT_LOGIN_URL', 'https://idp.example.com/oauth2/authorize');
 ```
 
 **See Also:**
-- [[Settings Reference|Settings-Reference]] - Complete documentation for all 31 settings
+- [[Settings Reference|Settings-Reference]] - Complete documentation for all 34 settings
 - [[Environment Variables & Constants|Configuration-Environment-Variables-Constants]] - Lock settings via code
 - [[Quick Start|Home#quick-start]] - 5-minute setup guide
 
@@ -266,7 +266,7 @@ The plugin supports one IDP at a time. For multiple IDPs:
 
 ## What hooks and filters are available?
 
-The plugin provides 23 hooks for customization:
+The plugin provides 24 hooks for customization:
 
 **Most Popular:**
 - `openid-connect-generic-user-login-test` - Control who can log in
@@ -285,13 +285,13 @@ The plugin provides 23 hooks for customization:
 
 ### For WordPress Administrators
 - **[[Quick Start|Home#quick-start]]** - Get started in 5 minutes
-- **[[Settings Reference|Settings-Reference]]** - All 31 settings documented
+- **[[Settings Reference|Settings-Reference]]** - All 34 settings documented
 - **[[Environment Variables & Constants|Configuration-Environment-Variables-Constants]]** - Lock settings via code
 - **[[Identity Provider Configuration|Identity-Provider-Configuration]]** - IDP setup guidance
 - **[[Troubleshooting Common Issues|Troubleshooting-Common-Issues]]** - Fix problems
 
 ### For Site Developers
-- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 23 hooks with examples
+- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 24 hooks with examples
 - **[[Code Examples by Use Case|Code-Examples-By-Use-Case]]** - Copy-paste code recipes
 - **[[Shortcodes]]** - Display user info and login buttons
 

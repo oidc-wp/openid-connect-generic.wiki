@@ -28,6 +28,7 @@ This will provide all of the endpoints needed for configuring the plugin, as wel
 2. Enter the "Client ID" & "Client Secret Key" into the plugin settings screen.
 3. Enter in the "OpenID Scopes" with the recommended list of `email profile openid offline_access`.
 4. Enter in all of the endpoints as found when viewing the client configuration endpoint URL.
+5. For a multitenant app (users from any Entra tenant), set the Issuer to `https://login.microsoftonline.com/{tenantid}/v2.0`. `{tenantid}` is replaced with each token's tenant ID (since 3.12.0). See [[Issuer|Settings-Reference#issuer]].
 
 **Incomplete**
 

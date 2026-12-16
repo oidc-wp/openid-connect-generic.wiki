@@ -54,6 +54,7 @@ Learn more: [WordPress Plugin API](https://developer.wordpress.org/plugins/hooks
 - [openid-connect-generic-login-button-text](#openid-connect-generic-login-button-text) - Customize button text
 - [openid-connect-generic-auth-url](#openid-connect-generic-auth-url) - Modify authentication URL
 - [openid-connect-generic-client-redirect-to](#openid-connect-generic-client-redirect-to) - Modify redirect URL
+- [openid-connect-generic-redirect-uri](#openid-connect-generic-redirect-uri) - Change the redirect URI sent to the IDP
 - [openid-connect-generic-redirect-user-back](#openid-connect-generic-redirect-user-back) - Handle post-login redirect
 - [openid-connect-generic-settings-fields](#openid-connect-generic-settings-fields) - Add custom settings
 
@@ -932,6 +933,49 @@ add_filter('openid-connect-generic-client-redirect-to', function($redirect_url) 
 });
 ```
 
+
+---
+
+### `openid-connect-generic-redirect-uri`
+
+**Type:** Filter
+**Purpose:** Change the redirect URI the plugin sends to the IDP, the callback URL the IDP returns users to after they log in.
+
+**Parameters:**
+- `$redirect_uri` (string) - The redirect URI. Default: `admin-ajax.php?action=openid-connect-authorize` under the WordPress address, or `/openid-connect-authorize` under the site address with [[Alternate Redirect URI|Settings-Reference#alternate-redirect-uri]] enabled
+- `$settings` (OpenID_Connect_Generic_Option_Settings) - The plugin settings
+
+**Use Cases:**
+- Keep sending the redirect URI your IDP already allows after it changed in 3.12.0 (Alternate Redirect URI with WordPress in a subdirectory, such as Bedrock)
+- Send a URI that a proxy or rewrite rule maps to the plugin's callback
+
+**Example: Keep the Pre-3.12.0 Redirect URI on a Subdirectory Install**
+```php
+/**
+ * Send the redirect URI under the WordPress address, as before 3.12.0.
+ *
+ * The server must route this URI to the plugin's callback.
+ *
+ * @param string                                 $redirect_uri The redirect URI.
+ * @param OpenID_Connect_Generic_Option_Settings $settings     The plugin settings.
+ *
+ * @return string
+ */
+add_filter( 'openid-connect-generic-redirect-uri', function ( $redirect_uri, $settings ) {
+	if ( empty( $settings->alternate_redirect_uri ) ) {
+		return $redirect_uri;
+	}
+
+	return site_url( '/openid-connect-authorize' );
+}, 10, 2 );
+```
+
+**Notes:**
+- Since 3.12.0.
+- This changes only the URI that is sent. Requests to it must still reach the plugin's callback, and your IDP must allow it.
+- The redirect URI shown at the top of Settings > OpenID Connect Client includes this filter.
+
+**Related Hooks:** [openid-connect-generic-auth-url](#openid-connect-generic-auth-url), [openid-connect-generic-client-redirect-to](#openid-connect-generic-client-redirect-to)
 
 ---
 

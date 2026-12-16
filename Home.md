@@ -64,7 +64,7 @@ Most IDPs provide these in their OpenID Connect discovery document at `https://y
 You're a WordPress administrator setting up authentication.
 
 **Start here:**
-- **[[Settings Reference|Settings-Reference]]** - Understand all 31 plugin settings
+- **[[Settings Reference|Settings-Reference]]** - Understand all 34 plugin settings
 - **[[Environment Variables & Constants|Configuration-Environment-Variables-Constants]]** - Lock down settings for production
 - **[[Identity Provider Configuration|Identity-Provider-Configuration]]** - General IDP setup guidance
 - **[[Troubleshooting Common Issues|Troubleshooting-Common-Issues]]** - Fix authentication problems
@@ -81,7 +81,7 @@ You're a WordPress administrator setting up authentication.
 You're a developer extending the plugin for custom requirements.
 
 **Start here:**
-- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 23 hooks with working examples
+- **[[Hooks & Filters Reference|Hooks-and-Filters-Reference]]** - All 24 hooks with working examples
 - **[[Code Examples by Use Case|Code-Examples-By-Use-Case]]** - Copy-paste code recipes
 
 **Common customizations:**
@@ -113,6 +113,11 @@ You're a developer extending the plugin for custom requirements.
 1. Upload to the `/wp-content/plugins/` directory
 1. Activate the plugin
 1. Visit Settings > OpenID Connect Client and configure to meet your needs
+
+### Installing with Composer
+
+- **WPackagist:** `composer require wpackagist-plugin/daggerhart-openid-connect-generic` installs the WordPress.org package.
+- **Packagist:** `composer require daggerhart/openid-connect-generic` installs the plugin's dependencies in your project's `vendor/` folder, so your site must load the project's `vendor/autoload.php` (Bedrock does). Supported from 3.12.0.
 
 ### Installing from Source
 

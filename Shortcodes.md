@@ -6,6 +6,7 @@ Use these shortcodes when:
 - The plugin's automatic login button doesn't appear (custom login pages, themes)
 - You want to place login buttons in custom locations (pages, widgets, headers)
 - You need custom styling that the default button doesn't support
+- You want the button only where you place it: set [[Login Type|Settings-Reference#login-type]] to Shortcode Only to leave it off the login form
 
 ---
 

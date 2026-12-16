@@ -30,6 +30,7 @@ Settings that configure how the plugin communicates with your Identity Provider.
 **Options:**
 - `button` - Adds "Login with OpenID Connect" button to WordPress login form (default)
 - `auto` - Auto Login (SSO) - Automatically redirects all users to IDP
+- `shortcode` - Shortcode Only - No button on the login form; place the button where you want it with the `[openid_connect_generic_login_button]` [[shortcode|Shortcodes]] (since 3.12.0)
 
 **Default:** `button`
 
@@ -42,6 +43,7 @@ define( 'OIDC_LOGIN_TYPE', 'auto' );
 **Security Implications:**
 - **Auto mode** removes traditional WordPress login access - ensure you have a backup admin account or see [[Troubleshooting|Troubleshooting-Common-Issues]] for bypass instructions
 - **Button mode** allows mixing OpenID Connect with traditional WordPress logins
+- **Shortcode Only mode** keeps the WordPress login form without the OpenID Connect button; users log in with OpenID Connect only where you place the shortcode
 
 
 ---
@@ -64,9 +66,35 @@ Acme Corp Employee Login
 ```
 
 **Notes:**
-- Only applies when Login Type is set to `button`
+- Applies to the button on the login form and to the login button shortcode (unless the shortcode sets `button_text`)
 - Leave empty to use default text
 - Can also be modified via the `openid-connect-generic-login-button-text` filter
+
+
+---
+
+### Login Button Icon
+
+**Setting Name:** `login_button_icon`
+**Environment Variable:** None
+**Location:** Settings > OpenID Connect Client > Client Settings
+
+**Purpose:** Show an icon before the text on the OpenID Connect login button.
+
+**Default:** Empty (no icon)
+
+**Example:**
+```
+https://example.com/wp-content/uploads/sso-icon.svg
+```
+
+**Notes:**
+- Use the URL of a PNG or SVG with a transparent background, such as an image from your Media Library
+- The icon is drawn in the button's text colour, so it matches the button in any theme
+- Applies to the button on the login form and to the login button shortcode
+- Since 3.12.0
+
+**Related Settings:** [Login Button Text](#login-button-text)
 
 
 ---
@@ -157,6 +185,7 @@ openid email profile groups
 - The `openid` scope is always required
 - Additional scopes depend on your IDP's configuration
 - Your IDP must be configured to allow the requested scopes
+- Scopes are sent with the authorization request only. Since 3.12.0 the token request doesn't include `scope`; if your IDP requires it there, add it with the `openid-connect-generic-alter-request` [[filter|Hooks-and-Filters-Reference#openid-connect-generic-alter-request]]
 
 
 ---
@@ -310,6 +339,7 @@ https://example.com
 - **Usually not needed** - the plugin automatically derives the issuer from your Login Endpoint URL
 - **Only configure if** your IDP uses a different issuer value than the base URL of the login endpoint
 - Check your IDP's `.well-known/openid-configuration` for the actual issuer value
+- **Microsoft Entra ID multitenant apps:** set `https://login.microsoftonline.com/{tenantid}/v2.0`, the value Entra's multitenant discovery document publishes. `{tenantid}` is replaced with the tenant ID (`tid` claim) of each token, so users from any tenant pass issuer validation (since 3.12.0)
 
 **Security Implications:**
 - Critical for JWT validation
@@ -596,21 +626,22 @@ define( 'OIDC_ENABLE_PKCE', true );
 **Environment Variable:** None
 **Location:** Settings > OpenID Connect Client > Client Settings
 
-**Purpose:** Enable support for refresh tokens to obtain new access tokens.
+**Purpose:** Refresh the access token with the refresh token when it expires, so the IDP can end a user's WordPress session.
 
-**Default:** Unchecked (disabled)
+**Default:** Checked (enabled)
 
-**When to Enable:**
-- You need long-lived sessions
-- Your IDP provides refresh tokens
-- You want to refresh access tokens without re-authentication
+**How it works:**
+- When a logged-in user's access token has expired, the next page load requests new tokens with the refresh token
+- If the IDP rejects the refresh (for example, the user was disabled or their IDP session ended), the user is logged out of WordPress
+- If the IDP issued no refresh token, nothing happens and the WordPress session continues
 
-**Requirements:**
-- IDP must support refresh tokens
-- `offline_access` scope must be included in OpenID Scope setting
+**When to Disable:**
+- Your IDP issues refresh tokens but rejects refresh requests, which logs users out when their access token expires
+- You want WordPress sessions to last regardless of the IDP session
 
 **Notes:**
-- Not all IDPs support refresh tokens
+- Some IDPs only issue refresh tokens when `offline_access` is in the OpenID Scope setting
+- Refresh didn't run in 3.10.4 through 3.11.7, so sites updating to 3.12.0 see this behavior for the first time
 - WordPress sessions are separate from IDP token expiration
 
 
@@ -751,8 +782,13 @@ Settings that control access and redirects.
 
 **Important:**
 - **Must flush rewrite rules after changing** - visit Settings > Permalinks and click Save
-- Changes the callback URL you register with your IDP
+- Changes the callback URL you register with your IDP to `https://your-site.example/openid-connect-authorize`, based on your site address
 - Check your site's redirect URI at Settings > OpenID Connect Client (shown at top)
+
+**WordPress in a subdirectory (such as Bedrock):**
+- Before 3.12.0 the callback URL was based on the WordPress address (for example `/wp/openid-connect-authorize`), which returned a 404
+- After updating, an admin notice shows the old and new redirect URIs. Allow the new one at your IDP, then dismiss the notice
+- If your server already routes the old URI to the plugin, you can keep sending it with the `openid-connect-generic-redirect-uri` [[filter|Hooks-and-Filters-Reference#openid-connect-generic-redirect-uri]]
 
 ---
 
