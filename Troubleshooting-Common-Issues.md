@@ -169,9 +169,12 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    - Usually: `https://your-idp.com/.well-known/jwks.json`
 
 2. **Clear JWKS cache:**
-   - Keys may be cached and outdated
-   - Deactivate and reactivate plugin to clear cache
-   - Or wait for cache TTL to expire (default 1 hour)
+   - Keys may be cached and outdated. Since 3.12.1 the plugin fetches them again when a token uses a key it hasn't cached
+   - To clear the cache, delete the `openid_connect_generic_jwks_*` option (before 3.12.1: the `openid_connect_jwks_*` transient):
+     ```
+     wp option list --search='openid_connect_generic_jwks_*' --field=option_name
+     wp option delete <option name>
+     ```
 
 3. **Verify JWKS endpoint accessibility:**
    - Test URL in browser - should return JSON with keys
@@ -182,6 +185,25 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
    - If JWKS endpoint is on internal network
    - Enable "Allow Internal IDP" setting
    - Settings > OpenID Connect Client > Allow Internal IDP
+
+---
+
+### "JWKS endpoint returned HTTP …" or "Failed to fetch JWKS from identity provider"
+
+**Cause:** The plugin couldn't fetch the IDP's signing keys from the JWKS URI, and has no keys from an earlier fetch to fall back on. While it waits to retry, the log shows "JWKS unavailable, next retry at …".
+
+**Solutions:**
+1. **Read the log entry:** with logging enabled, a failed fetch logs the HTTP status, the `Content-Type`, `Retry-After` and `Cache-Control` headers, and the start of the response. A `403` page often says why the server refused the request (some IDPs, such as Google, block some hosting providers' IP addresses).
+2. **Fix the cause, then save the plugin settings:** after a failure the plugin waits before fetching again (1 minute while no keys are stored, longer when it can fall back on stored keys). Saving the settings lets the next login fetch at once.
+3. **Check the URL and network access** as for [JWT signature verification failed](#token-validation-failed-jwt-signature-verification-failed).
+
+---
+
+### "JWT verification failed: Provided key is too short"
+
+**Cause:** The IDP signs tokens with an RSA key shorter than 2048 bits. Since 3.12.1 these are rejected.
+
+**Solution:** Configure the IDP to sign with an RSA key of 2048 bits or more, then log in again.
 
 ---
 
@@ -399,6 +421,7 @@ Solutions to common problems when configuring and using the OpenID Connect Gener
 1. **Check token refresh (since 3.12.0):**
    - With Token Refresh Enable on (the default), users are logged out when their access token expires and the IDP rejects the refresh
    - Enable logging and look for `request_new_tokens` entries followed by an error
+   - IDPs that don't send a new refresh token with each refresh (such as Google, Salesforce and AWS Cognito) logged users out at the second refresh before 3.12.1. Update the plugin
    - If your IDP rejects refresh requests, fix its refresh token settings or turn off Token Refresh Enable. See [[Token Refresh Enable|Settings-Reference#token-refresh-enable]]
 
 2. **Check WordPress session settings:**

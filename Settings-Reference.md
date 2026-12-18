@@ -312,8 +312,14 @@ https://example.com/.well-known/jwks.json
 - Without JWKS, tokens are validated using only issuer and audience checks
 
 **Performance:**
-- Keys are cached (see JWKS Cache TTL)
+- Keys are cached (see [JWKS Cache TTL](#jwks-cache-ttl-seconds))
 - Usually found at `/.well-known/jwks.json`
+
+**Reliability (since 3.12.1):**
+- If fetching the keys fails, the plugin keeps using the last keys it fetched successfully, and logs the status, headers and start of the response
+- When a token is signed with a key that isn't cached, the plugin fetches the keys again (at most every 5 minutes), so key rotation at the IDP doesn't break logins
+- After a failed fetch, the next one waits: 5 minutes, doubling up to an hour (1 minute while no keys are stored yet). Saving the plugin settings retries at once
+- Keys the plugin can't use (such as EC P-521 or encryption keys) are skipped; tokens signed with RSA keys shorter than 2048 bits are rejected
 
 
 ---
@@ -363,7 +369,7 @@ In this case, you must set Issuer to: https://issuer.example.com
 **Environment Variable:** None
 **Location:** Settings > OpenID Connect Client > Client Settings
 
-**Purpose:** How long (in seconds) to cache JWKS keys before refreshing.
+**Purpose:** How long (in seconds) to cache JWKS keys before refreshing, when the IDP's JWKS response has no `Cache-Control: max-age`. Since 3.12.1, a `max-age` from the IDP takes priority, kept between 5 minutes and a day. `0` or less means the keys never expire.
 
 **Default:** `3600` (1 hour)
 
@@ -376,14 +382,12 @@ In this case, you must set Issuer to: https://issuer.example.com
 ```
 
 **Performance Implications:**
-- **Longer cache** = fewer requests to IDP, faster authentication
-- **Shorter cache** = more up-to-date keys, slightly slower authentication
-- IDPs rarely rotate keys more than once per day
+- **Longer cache** = fewer requests to IDP
+- Key rotation doesn't depend on a short cache: a token signed with a new key makes the plugin fetch the keys again (since 3.12.1)
 
 **Recommendations:**
-- **Most sites:** Keep default (1 hour)
-- **High-traffic sites:** Increase to 4-24 hours to reduce IDP requests
-- **Security-critical sites:** Consider 30 minutes if IDP rotates keys frequently
+- **Most sites:** Keep the default (1 hour)
+- If your IDP sends `Cache-Control: max-age` (Google does), the setting doesn't apply
 
 
 ---
