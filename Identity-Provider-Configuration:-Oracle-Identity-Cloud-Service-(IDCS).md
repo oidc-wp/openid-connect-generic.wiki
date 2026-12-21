@@ -1,5 +1,5 @@
-# IDP Reference Resources
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/index.html
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/sample.html
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/queryinguseinfo.html
-* https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/openidconnectauthcode.html
+# This page has moved
+
+The plugin's documentation now lives at **[oidc-wp.github.io](https://oidc-wp.github.io/)**, and this wiki is no longer updated.
+
+This page is now: **[Oracle Identity Cloud Service, in Identity Providers](https://oidc-wp.github.io/identity-providers/#oracle-identity-cloud-service-idcs)**
